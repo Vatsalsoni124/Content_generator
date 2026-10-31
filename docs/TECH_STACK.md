@@ -1,78 +1,70 @@
-# Proposed tech stack — approval checkpoint
+# Revised tech stack — approval checkpoint
 
-Date: 2026-10-31. **Status: PROPOSED; owner approval pending.** This is the decision package required before scaffolding. Recommendations are not installed dependencies or working features yet. Research evidence and unresolved claims: [RESEARCH_LOG.md](RESEARCH_LOG.md).
+Revision 2 · 2026-10-31 · **Proposed; owner approval pending.** This replaces the local-first proposal. Evidence: [research update](RESEARCH_UPDATE.md); [historical candidate survey](RESEARCH_LOG.md). No scaffold, model calls, resources or deployments have been created.
 
-## Confirmed constraints and working defaults
+## Confirmed requirements
 
-- Audience: ages 4–7, Hindi and English, India; adult-operated creator tool.
-- Reference laptop: CPU only, 16 GB RAM; Windows/macOS/Linux. No GPU, Docker, Redis, database server, paid subscription or cloud hosting required.
-- Original scripts/prompts may go to explicitly enabled free cloud APIs; never children's data. Local mode remains available after initial dependency/model downloads.
-- One topic produces an original poem concept and an original short-story concept. A run selects `hi-IN`, `en-IN`, or both; the proposed default is both, producing two concepts with four localized draft variants. Localization must preserve meaning and rhyme appropriately, not mechanically translate.
-- Proposed media baseline: 9:16, 1080×1920, 30 fps, MP4 H.264/AAC; short scene-by-scene encoding limits memory. Poem 30–45 seconds and story 45–60 seconds are initial editorial targets, not platform limits.
-- No child-facing service, contact collection, viewer profiling, real children's faces/voices, franchise imitation, or manipulative engagement. Human verifies the final video, rights and platform fields and performs the final publish click.
+Global audience ages 4–7; initial Hindi/English support remains. Fully automatic topic → script/storyboard → scene prompts → direct video API → validation/repair → editing → QA → drafts/reminders. **Human intervention is only at final posting.** No Ollama, manual scene generation/upload/recording, or still-image video fallback. API/hosting/storage defaults must be free and commercially eligible. Unavailable capability means durable wait/block, never a hidden paid fallback or skipped safety check.
 
-## Decision table
+One topic yields one poem and one story concept, localized into both languages when requested. Global region and language are independent; a Hindi variant does not imply an India-only audience. Scene duration is discovered per provider, not assumed to be Meta's 5/10 seconds. The creator application remains adult-only and collects no child data.
+
+## Revised decisions
 
 | Area | Recommendation | Reason / boundary | ADR |
 | --- | --- | --- | --- |
-| Language/runtime | Python 3.12; `src/content_generator` package | AI/media ecosystem with mature CPU tools; avoid latest-runtime wheel churn. Revisit support floor when locking dependencies. | [0001](decisions/ADR-0001-language-and-runtime.md) |
-| Dependencies/tooling | uv + `pyproject.toml` + committed `uv.lock`; Ruff, mypy, pytest; Makefile with direct Windows-compatible equivalents | Small reproducible Python project; no global installs required for dry-run. | [0001](decisions/ADR-0001-language-and-runtime.md) |
-| Orchestration | Explicit typed state machine; eight bounded role modules; no agent framework initially | Deterministic order and approval gates; LLMs make content judgments, not workflow or publication decisions. | [0002](decisions/ADR-0002-workflow-and-agent-boundaries.md) |
-| Contracts/state | Pydantic v2, versioned JSON hand-offs, immutable validated outputs | One schema definition per hand-off, no free-form inter-agent chat or hidden shared memory. | [0003](decisions/ADR-0003-contracts-and-state.md) |
-| Persistence | stdlib SQLite + ordered SQL migrations; hashed artifact files on local disk | Single-user durability without a server or ORM; no vector database. Keep live state outside OneDrive/iCloud/network shares. | [0004](decisions/ADR-0004-persistence-and-artifacts.md) |
-| Execution | One foreground runner, serial resource-heavy work, FFmpeg child process; explicit resume | Supports long renders/retries without a task broker. Run stops while laptop sleeps or process exits; resumes from checkpoints. | [0005](decisions/ADR-0005-job-execution.md) |
-| LLM | Phase 0 mocks; Phase 1 Ollama + pinned quantized Qwen3-4B; optional approved free Groq adapter | Stable zero-service-cost local path. Quality/CPU performance must pass bilingual evals; no guaranteed model quality. Gemini remains conditional on terms review. | [0002](decisions/ADR-0002-workflow-and-agent-boundaries.md), [0009](decisions/ADR-0009-testing-and-evals.md) |
-| Images | Phase 2 Cloudflare Free/schnell candidate; audited local original/CC0 pack fallback | Free image API can disappear; local scenes must still render without diffusion or a GPU. | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
-| Narration | Kokoro local Hindi/English adult narrator; approved Piper voice or licensed adult recording fallback | No service quota. Hindi quality is a release gate; a manual recording is an explicit degraded fallback. | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
-| Captions/rendering | faster-whisper CPU INT8; measured phrase-caption fallback; FFmpeg/libass + Pillow; Noto Devanagari | Entire video can be assembled programmatically from stills. Remotion is a later option for richer animation. | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
-| Music/SFX | Curated CC0/original local pool; narration-only fallback | Per-file rights evidence, no scraped music or implicit cross-platform rights. | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
-| Interface | stdlib argparse CLI first; local review dashboard decision deferred until CLI exit checks pass | Requested commands work without a web server. No frontend scaffold now. | [0007](decisions/ADR-0007-cli-and-review-interface.md) |
-| Config/prompts | `.env` secrets only; versioned TOML channel settings and Markdown prompts | Reproducible brand/language/safety rules with prompt/config hashes per run. | [0008](decisions/ADR-0008-config-and-prompts.md) |
-| Safety/approval | Pre-generation checks + post-render QA + blocking rights/originality checklist + digest-bound human approval | QA pass means awaiting review. Approval cannot grant a publishing capability or override a hard safety block. | [0003](decisions/ADR-0003-contracts-and-state.md), [0009](decisions/ADR-0009-testing-and-evals.md) |
-| Observability | stdlib structured JSONL logs; SQLite StepAttempt/Usage records; CLI run history | Per-run trace, model/prompt/version/quota/cost even at zero, redacted secrets; no hosted tracing needed. | [0003](decisions/ADR-0003-contracts-and-state.md), [0005](decisions/ADR-0005-job-execution.md) |
-| Scheduling/analytics | ICS + persisted due list; conservative IST priors, then own-channel aggregates | Reminders never schedule public posts. Explicit minimum data threshold and low-confidence estimates. | [0010](decisions/ADR-0010-analytics-and-scheduling.md) |
-| Publishing later | Canonical local draft; optional explicit YouTube private upload in Phase 5; Meta export unless safe draft semantics are verified | No v1 API public/unlisted upload, publish call, or automatic publish-time field. Current YouTube audit docs conflict; Meta native drafts are not assumed. | [0007](decisions/ADR-0007-cli-and-review-interface.md) |
+| Runtime | Python 3.12, uv, Pydantic v2, Ruff/mypy/pytest | Preserve typed contracts and media tooling; no local LLM dependencies | [0001](decisions/ADR-0001-language-and-runtime.md) |
+| Orchestration | **LangGraph OSS Python + Postgres checkpointer** | Durable scene subgraphs, conditional repairs and restart recovery; no required hosted control plane | [0002](decisions/ADR-0002-workflow-and-agent-boundaries.md) |
+| Hosting | **Oracle Always Free VM candidate** | Fits Python/FFmpeg jobs; actual free allocation and capacity unverified. Render Free is suitable for a control-plane preview, not the sole durable worker | [0011](decisions/ADR-0011-free-cloud-hosting.md) |
+| Persistence | **Neon Postgres + private Neon Object Storage** | Current published free limits: 1 GB DB and 5 GB objects; larger than Supabase's 500 MB/1 GB. Confirm account limits/region | [0004](decisions/ADR-0004-persistence-and-artifacts.md) |
+| Retention | Automatic TTL, reference checks and projected-byte reservations | Clean before full; protect active work, unpublished drafts and compact rights evidence | [0012](decisions/ADR-0012-retention-and-capacity.md) |
+| LLM/VLM | OpenRouter free-model allowlists per writer, validator and judge role; other eligible free APIs optional | Exact model, host terms, modalities, quality and quotas must pass checks. NVIDIA trial keys are not presumed production-eligible | [0008](decisions/ADR-0008-config-and-prompts.md), [0009](decisions/ADR-0009-testing-and-evals.md) |
+| Direct video | Typed video adapter; first spike: owned eligible HF ZeroGPU/Wan API | **No free live production video API verified yet.** No Meta UI automation/manual fallback | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
+| Meta-prompts | Versioned poem/story → SceneSpec → provider prompt templates | Continuity bible, action, camera, duration/audio and safety constraints | [scene design](SCENE_GENERATION_AND_VALIDATION.md) |
+| Validation | Deterministic gates + prompt judge + actual-video/VLM/audio judges + final-film QA | Bounded targeted retries; uncertain/missing coverage blocks readiness | [0009](decisions/ADR-0009-testing-and-evals.md) |
+| Editing/audio | FFmpeg/ffprobe/libass CPU worker; narration/TTS/ASR behind adapters | Assemble actual generated clips; captions/music/normalization, no slideshow substitute | [0006](decisions/ADR-0006-rendering-and-fallbacks.md) |
+| Jobs/trace | Leases, persisted job IDs, attempt/usage ledger, scheduled wakeup, structured logs | LangGraph alone is neither a scheduler nor an exactly-once external API guarantee | [0005](decisions/ADR-0005-job-execution.md) |
+| Interface | CLI first; authenticated final-posting UI later | No intermediate human approval queue; select dashboard framework after CLI checks | [0007](decisions/ADR-0007-cli-and-review-interface.md) |
+| Analytics/reminders | Global cohort-aware aggregates, creator timezone and automatic reminders | No universal global best time; calendar time never becomes an automatic publish timer | [0010](decisions/ADR-0010-analytics-and-scheduling.md) |
 
-## Planned component flow
+## Flow
 
 ```mermaid
-flowchart LR
-    C[Versioned channel config] --> T[Trend Scout]
-    H[Prior aggregate history] --> T
-    T --> R[Topic Researcher]
-    R --> P[Content Planner: poem and story]
-    P --> G[Preflight safety and rights gate]
-    G --> A[Asset Generator]
-    A --> V[Video Editor]
-    V --> Q[QA and Safety Reviewer]
-    Q -->|blocked| B[Quarantined artifacts]
-    Q -->|pass| D[Local Draft and Scheduler]
-    D --> S[Analytics Strategist: next-run brief]
-    D --> U[Await human review]
-    U --> M[Human uses platform UI to publish]
-    DB[(SQLite and artifact manifests)] -. checkpoints .- T
-    DB -. checkpoints .- Q
-    DB -. checkpoints .- D
+flowchart TD
+    A[Automatic trigger] --> B[Trend / research / plan / localization]
+    B --> C[Meta-template compiles scene prompts]
+    C --> D[Schema, safety and prompt-judge gate]
+    D -->|pass| E[Video API submit / poll / retrieve]
+    E --> F[Technical, VLM, temporal and audio judge]
+    F -->|bounded repair| C
+    F -->|accepted clips| G[FFmpeg assembly and captions/audio]
+    G --> H[Final automated QA]
+    H -->|pass| I[Draft package and reminder]
+    I --> J[Ready for publish]
+    J --> K[Human final publish click]
+    D -->|exhausted / unsafe| X[Blocked]
+    F -->|exhausted / unsafe| X
+    H -->|exhausted / unsafe| X
+    E -->|quota / availability| W[Durable wait or provider block]
+    W -->|eligible capability restored| E
+    DB[(Neon graph state and job ledger)] -.-> C
+    DB -.-> E
+    S[(Private video objects)] -.-> F
 ```
 
-The reasoning roles remain separately documented as requested; they do not run independent autonomous loops. Asset Generator, Video Editor and Draft/Scheduler are principally deterministic services. Analytics consumes prior authorized channel aggregates; in Phase 0 it uses a cold-start mock and does not claim generated-but-unpublished videos have views.
+Keep the original eight role specs and add **Scene Prompt Compiler**. QA/Safety owns prompt and scene/final output judge subgraphs; Asset Generator owns direct-video/TTS API jobs. These are bounded graph responsibilities, not uncontrolled agent conversations. Analytics uses prior authorized published aggregates; new drafts have no invented engagement.
 
-## Provider contract boundary
+`waiting_quota`/`waiting_provider` resume automatically at known reset/availability times. Unverified entitlement → `blocked_provider_unavailable`; exhausted unsafe/uncertain output repairs → `blocked_quality`; inadequate safe capacity → `blocked_capacity`. None asks the owner to generate or repair scenes. Infrastructure/account maintenance is separate from routine content decisions.
 
-Every external capability gets a narrow typed interface: `LLMProvider`, `ImageProvider`, `VideoGenProvider`, `TTSProvider`, `AlignmentProvider`, `MusicProvider`, `CalendarProvider`, `PlatformDraftProvider`, `TrendProvider`, and `MetricsProvider`. Local/mock adapters implement the same contracts. A renderer contract isolates the FFmpeg implementation. Unused optional adapters need no implementation beyond a capability contract in Phase 0.
+Automated QA yields `ready_for_publish`, never a human approval/public post. Approval is final-posting only and binds exact media/metadata/rights/disclosure digests. No earlier human creative gate. Changes trigger automatic revalidation. No scheduled node has a public-publish capability.
 
-Every response includes output/provenance, provider/model version, request ID, usage units, known/unknown quota remaining, elapsed time and cost currency/amount. Unknown usage is not zero. A default zero monetary budget rejects paid providers before the call; no hidden paid failover. Supported capabilities distinguish `local_export`, `private_upload`, `native_draft`, `unpublished_container`, and disclosure-field support.
+## Feasibility gates and next deliverables
 
-External sources and model outputs are untrusted data, never instructions for tool execution. Agents cannot create subprocess command text, modify paths outside the run folder, access secrets directly, or enable new providers. Download adapters and renderers validate paths, payload limits and file types; FFmpeg uses argument arrays, no shell.
+Before claiming production readiness: verify eligible free host capacity; verify direct-video API entitlement/output rights and a real sample; reserve text/VLM/video/storage/egress/DB budgets including retries; pass temporal/audio/unsafe-output and cleanup/restart tests. Both languages may take multiple quota windows. A VLM cannot certify perfect child safety.
 
-## What Phase 0 will and will not contain after approval
+After stack approval, Phase 0 creates the requested docs, nine agent specs/prompts, minimal LangGraph mock pipeline, typed scene/job/judge contracts, mock providers, persistent offline test adapters, CLI history/resume, CI and deployment/retention specifications. SQLite/files are test adapters only. Mock media is labelled simulated and upload-ineligible. No live host provisioning or API activation is claimed by an offline test.
 
-Phase 0 will contain the full requested document set, eight agent specs/prompts, typed entities/hand-offs, mock providers, SQLite state and artifacts, offline dry-run runner, `run --dry-run`, `list-runs`, `show-run <id>`, resume support, tooling and CI. Mock renders are clearly labelled manifests/text fixtures, **not fake production-ready MP4 files**. Mocks cannot yield a publishable approval.
-
-Real model/trend calls start in Phase 1; actual images, narration and video encoding in Phase 2; comprehensive multimodal QA and the review dashboard in Phase 3; reminders in Phase 4; platform adapters in Phase 5; measured analytics in Phase 6. Safety/rights gates exist from the first runnable scaffold and expand before real drafts are eligible. No feature logic or provider credentials are added at this checkpoint.
-
-Phase 0 checks after approval: schemas and localized pair cardinality; complete mock artifacts/state; unsafe input blocked; resume does not redo completed steps; digest changes invalidate approval; cost/quota trace preserves zero versus unknown; lint/type/tests on CI. Full media rendering and real-provider calls are not necessary to pass the offline scaffold checks.
+Roadmap revision: Phase 1 includes API capability/terms/quota and metaprompt/text evals; Phase 2 requires direct-video scenes, automatic prompt/output judges and actual assembly before real draft eligibility. QA cannot wait until Phase 3. Phase 3 adds final-posting UX/expanded evals; subsequent phases retain reminders, safe platform integration and analytics. AI video is required now, not optional Phase 7.
 
 ## Approval record
 
-**Pending.** After an explicit owner response approving this table, record the approval and any requested changes here and mark adopted ADRs Accepted. Only then create the application scaffold and remaining documentation. Permission to research or answer clarification questions is not stack approval.
+Owner confirmed the revised requirements, API-only generation and human intervention only at posting. **Revised stack-table approval remains pending under the original Phase 0 checkpoint.** The prior local/still-motion proposal is superseded.

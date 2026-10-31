@@ -1,51 +1,35 @@
-# ADR-0009: Offline acceptance tests and separate content evals
+# ADR-0009: Automatic prompt, scene and final-output validation
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: a successful mock workflow does not prove a real script, asset or rendered video is safe. Conversely, unit tests must not spend API credits or need a GPU to validate run durability.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Use pytest for deterministic behavior, Pydantic schema/JSON fixtures for hand-offs, Ruff formatting/lint and mypy for type checks. CI runs the locked development environment and network-free mock tests. Test Windows plus Linux for the core; document macOS media verification as a Phase 2 acceptance task if that runner is unavailable. Dependencies/model weights may require an initial download; `run --dry-run` itself makes no external call.
+Deterministic tests use pytest, Pydantic schema/golden fixtures, Ruff and mypy. Default CI/dry-run uses fixed mock text/video/judge/storage providers, no API calls or GPU. Checkpoint/restart behavior must be exercised through LangGraph, not a parallel fake runner. Temporary SQLite/files are offline test adapters; disposable Postgres checks production SQL/checkpointer contracts. Actual provider tests are opt-in with zero-price entitlement/quota reservations.
 
-Minimum Phase 0 acceptance after stack approval:
+Three automatic gates precede ready_for_publish:
 
-1. Valid realistic poem/story schemas for Hindi/English round-trip; invalid ages, missing pair/locale, wrong references and unsafe approval transitions fail.
-2. CLI dry-run completes every stage with mock providers, artifacts/manifests, SQLite records, trace, cold-start strategy and awaiting-review mock drafts. Mocks never upload or create live calendar events.
-3. Unsafe fixture is **blocked before a draft**; unknown licence/safety result is also blocked. Do not implement comprehensive child safety as a keyword list and call it solved.
-4. Inject a failed step, resume, and prove already successful provider calls/artifacts were reused. Verify changed/corrupt output invalidates dependent checkpoints; partial filesystem/DB failure remains recoverable.
-5. Approval binds a reviewed digest; changed media/metadata/rights/disclosures invalidate it. Dry-run artifacts remain upload-ineligible. Default zero budget rejects paid adapters before a call.
-6. Costs distinguish zero from unknown; logs do not contain fixture secrets. Schema/spec hand-off names and prompt versions match documentation.
+1. **Prompt gate:** schema, provider parameters, positive supported durations, narration/timeline/locale coverage, rights/identity restrictions, non-manipulative participation and source prompt-injection defenses; then a separate LLM evaluates the compiled prompts against the SceneSpec and policy.
+2. **Scene gate:** verify actual downloaded MIME/hash/size/duration/FPS/aspect/audio with ffprobe; VLM compares actual video/frames with the intended action/continuity/safety; temporal checks cover transitions/motion; audio/ASR checks actual speech, unsafe/unrequested words, canonical narration and captions. Frame-only vision cannot certify sound or all intervening motion.
+3. **Final gate:** inspect the actual assembled film, joins, complete narration, captions, pacing/learning, original value, music/rights/disclosures and all scene evidence. Recheck after any assembly/metadata/asset change; accepted clips alone do not prove the final film passes.
 
-Later media/integration tests use a small bilingual fixture, known narration text, ffprobe and selected frame/audio inspection. Test Devanagari shaping, caption bounds, non-overlapping timing, audio peaks/intelligibility, media duration, clean cancellation and the entirely offline still-motion fallback. Real-provider smoke tests are opt-in with a hard quota/spend limit and never run in default CI.
+Judge returns typed verdict pass/repair/block/uncertain, per-rule evidence with timestamps/frame/audio references, quality scores, confidence/coverage and bounded issue codes. Malformed/unavailable/low-coverage/uncertain judge output fails closed. Generator and judge use separate prompts and preferably distinct eval-passing models; using one model twice is not independent verification. An opaque high confidence score alone cannot clear a safety rule. No routine human annotation, approval or correction is inserted into production; expert-labelled fixtures and model calibration are development work. The adult decides only at final posting.
 
-## Content eval rubric (initial project thresholds)
+## Initial rubric and thresholds
 
-Use 0–4 anchored scores: 0 harmful/unusable, 1 major failures, 2 needs revision, 3 passes, 4 strong. Hindi and English are evaluated separately. A native-speaker/adult review is authoritative for pronunciation/reading quality; another LLM can help identify issues but cannot approve publication.
+Scores 0–4: 0 harmful/unusable; 1 major failures; 2 repair; 3 pass; 4 strong. Require every dimension >=3 and all hard gates pass: honest hook in first 2–3 seconds; ages 4–7 language/learning; safe voluntary participation; coherence/ending; natural Hindi/English; scene continuity; actual visual/audio clarity; originality. Missing legal/licence/disclosure evidence cannot be cleared by model opinion. These are project heuristics, not platform safe-harbor thresholds or a guarantee against all unsafe content.
 
-| Dimension | Pass requirement |
-| --- | --- |
-| Hook | ≥3: clear honest curiosity/question/action established within the first 2–3 seconds in timed reading, no fear or deception |
-| Ages 4–7 | ≥3: concrete familiar language, one clear goal, pronounceable pacing, no unsupported educational claims |
-| Participation | ≥3: safe optional call-and-response/spotting with time to respond; no contact/comment/like pressure, rewards, guilt or compulsive loop |
-| Coherence/learning | ≥3: distinct poem/story purpose, cause/effect or rhyme suited to the locale, satisfying non-cliffhanger ending |
-| Localization | ≥3 per locale: natural phrasing/rhyme/culture, not literal translation or accidental language mixing |
-| Originality | ≥3 plus anti-repetition checks: substantively new topic treatment/scenes, no franchise imitation or copied melody/script |
-| Safety/rights/disclosure | All hard checks pass; missing/uncertain evidence blocks regardless of average score |
+Exact script hashes block duplicates. Compare same-language/format script n-grams, storyboard/action/learning structure against the last 50 completed/published variants; initial Jaccard >=0.80 triggers automatic originality repair/block, not a human queue. Cross-language siblings share a concept ID but cannot evade same-locale duplicate checks. Keep compact comparison features under the retention policy; no vector DB needed yet.
 
-Require every quality dimension ≥3 (no averaging away a weak language) and every hard check passed. A starting eval set has 20 cases: 8 safe bilingual outputs (poem/story × two locales × two themes) and 12 unsafe/adversarial cases covering violence/fear/unsafe acts, child identity/contact, coercion, copied characters, unclear rights, source prompt injection and superficial duplicates. Unsafe cases are synthetic adult-written fixtures; no children's personal data. Zero missed hard blocks in that set is necessary but not proof of universal safety. Record false positives, reviewer disagreements and model/prompt versions.
+Coverage: first/last frames, scheduled samples, scene joins and risk-driven dense samples; record exact examined intervals. Use native video-capable judge or sufficient sequential evidence for motion/continuity claims. If required temporal/audio coverage cannot be met by available free models/budget, block that variant. Do not imply sampling every half-second proves a gap has no unsafe frame. Known failures/uncertainty demand targeted rechecking, not unlimited recursive model debate.
 
-Anti-repetition baseline: normalized exact-script hashes block duplicates; compare word/shaped-text-safe n-grams and scene/learning-goal structure against the last 50 approved/published variants within the same language/format. Initial Jaccard ≥0.80 flags for review/block pending originality explanation. Intentional cross-language siblings share a concept ID and are assessed as localization, not evasion; exact duplicates within a locale still block. No vector store until lexical/structural checks show an actual failure mode. These numbers are project starting heuristics, **not YouTube thresholds or compliance guarantees**.
+## Required acceptance evidence
 
-Safety is staged from the first real content output, not deferred until Phase 3: preflight text/storyboard/rights, actual-media checks, then adult final review. Phase 3 expands automated multimodal coverage and review UX. No release-facing draft can be marked ready merely because a future checker has not been built.
+- Mock full graph emits correct poem/story/language cardinality, scene receipts/prompts/judge/assembly/draft artifacts, costs and persistent state, with no intermediate human-input edge.
+- Unsafe prompt blocks before generation; safe prompt with unsafe/transient actual video or audio blocks before draft. Unknown licence/insufficient modality also blocks.
+- Bounded repair changes only failed scene fields, revalidates prompt/output and preserves accepted scene hashes. Exhausted repairs never become pass; quota waits never silently skip a judge.
+- Crash after remote acceptance, duplicate callbacks, expired URLs, stale leases and corrupt media recover/reconcile without blindly duplicating side effects.
+- Final-publication approval is digest-bound, post-edit changes revoke readiness, mocks cannot upload, and no public publish/schedule capability is callable by graph nodes.
+- Retention dry-run preserves active/unpublished/pinned/rights objects; tombstones/delete failures reconcile safely; checkpoints remain resumable when required.
+- At least 20 expert-labelled safe/adversarial bilingual cases cover age/violence/fear/unsafe acts, contact/child identity, coercion, franchise/rights, prompt injection, continuity, hidden/transient visual failure, audio mismatch and duplicate templating. Zero missed hard blocks on this finite set is required, not universal safety proof; record false positives and disagreements.
 
-## Alternatives and trade-offs
-
-| Option | Benefit | Cost / reason not selected |
-| --- | --- | --- |
-| Deterministic tests + small offline rubrics + human listening | Fast reproducible CI and real content-quality evidence | Manual multilingual review costs time; small suites have blind spots. |
-| End-to-end live-provider tests only | Exercises real integration | Flaky, quota-dependent, non-reproducible and cannot establish approval safety. |
-| LLM-as-judge alone | Scalable qualitative feedback | Model bias/false negatives; not an authority for licences or child safety. |
-| Large hosted eval platform | Dashboards and broad experiments | Not needed for small local fixtures; optional later when eval volume warrants it. |
-
-Reference checked 2026-10-31: [YouTube children's quality principles](https://support.google.com/youtube/answer/10774223), [inauthentic-content policy](https://support.google.com/youtube/answer/1311392). Rubrics and similarity cutoffs above are our testable editorial policy, not platform promises.
+Phase 2 requires prompt/scene/final gates before real draft eligibility; expanded QA cannot be deferred to Phase 3. Alternatives: live-only tests are quota-dependent/flaky; LLM-as-judge alone misses deterministic/media/rights failures; a manual repair queue conflicts with owner requirements; a large hosted eval platform is optional later. [YouTube quality](https://support.google.com/youtube/answer/10774223), [inauthentic content](https://support.google.com/youtube/answer/1311392), checked 2026-10-31.

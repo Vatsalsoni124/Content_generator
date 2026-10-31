@@ -1,29 +1,23 @@
-# ADR-0005: One foreground executor with explicit resume
+# ADR-0005: Unattended worker, durable jobs and bounded recovery
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: long video renders must survive application restarts without installing Redis, a server scheduler or a distributed worker system. A laptop cannot guarantee work continues while asleep or powered off.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Run one foreground CLI process with a persisted run lease; resource-heavy stages are serial. FFmpeg is a child process with an argument list (`shell=False`), explicit executable, bounded paths, timeout, progress capture and cancellation. LLMs return scene instructions, never executable filter strings or shell commands. Keep SQLite transactions short; never hold one during a render/provider request. A dashboard later enqueues local work but does not run heavy jobs in HTTP request handlers.
+One CPU worker/service executes LangGraph with managed checkpoints and a Postgres job ledger. A host timer/startup recovery drives scheduled runs, quota resets, pending job retrieval, reminders and cleanup. No foreground laptop dependency, manual resume as the normal path, or Redis broker. CLI resume remains an operational/debug tool.
 
-Run/stage/item identity plus canonical input, prompt, config, provider/model and implementation versions form an idempotency key. Persist `StepAttempt` before work; successful output is reusable only after schema/hash validation. A process crash leaves running attempts stale; the next explicit resume reconciles the lease and artifacts before retrying. Use a lease owner token, process identity/host and expiry; do not steal an active local process merely because its stage is slow. Renew between steps and during long render progress. One run writer per data directory is the initial rule.
+Job lifecycle: reserved → submit_intent → submitted(provider_job_id) → pending → retrieved → validated/failed. Persist intent and reservations before a side effect. Use a provider idempotency key where supported; after timeout/restart reconcile by receipt/idempotency ID before submitting again. A provider without recoverable outcomes cannot claim unattended retry safety; unknown outcomes stay blocked instead of spending duplicates. A graph checkpoint alone cannot solve this.
 
-Retries: transient network/service errors get at most three attempts with jitter, `Retry-After` and a bounded total wait; exhausted daily quota pauses/fails with the reset time, never busy-loops. Invalid output gets at most one schema repair attempt before failure. Rights/safety blocks, credential/permission errors and invalid configurations are not transient retries. Provider changes produce a new attempt/key and invalidate dependent artifacts.
+Use a lease owner token, expiry and heartbeat during active work; only one worker owns a run. Store UTC next_action_at for long API/quota waits, release worker slots, and exit/sleep without busy polling. On boot recover due work automatically, verify manifests and reuse accepted scenes. Short DB transactions, no locks while waiting/rendering. Adaptive polling and coarse idle ticks avoid burning Neon's limited CU-hours; include cleanup, checkpoint writes and reminder queries in the compute budget. No permanent connection/query heartbeat to defeat scale-to-zero.
 
-Remote timeout after request acceptance is `outcome_unknown`. Record provider request/upload session IDs and reconcile if supported. Do not promise exactly-once external generation, upload or reminder creation. A provider without reconciliation can require operator action rather than blindly repeating a side effect. Phase 0 mocks test this boundary without network calls.
+Transient requests: at most 3 attempts with Retry-After/backoff/jitter and a total deadline. Schema/prompt repair: at most 2 revisions. Scene generation: at most 3 total attempts per scene including the first; final assembly: at most 2 passes. These limits are additionally constrained by run-level token/GPU/seconds/storage/egress reservations. A provider change creates a new version/key and requires new validation. Safety/rights failure is not a network retry; a quota reset is a wait, not a semantic attempt. Judge failure never becomes an automatic pass.
 
-Persist per-attempt run/stage/item/request IDs, start/end times, elapsed milliseconds, status/error category, provider/model/prompt/config versions, usage units, quota known/unknown and cost/currency. JSONL trace is redacted and correlated to these rows. Default zero budget rejects a paid call before sending it; downloaded local compute records monetary API cost zero with real elapsed usage, not invented token counts.
+FFmpeg runs as an allowlisted binary with argument arrays, no shell, constrained temp paths, resource limits, progress and timeout/cancellation. Normalize/encode one scene at a time when needed; stream-copy compatible clips. On restart scratch is disposable, not authoritative. Untrusted prompts cannot contain executable filters/commands.
 
-## Alternatives and trade-offs
+Structured logs/ledger include run/variant/scene/attempt/request IDs, stage/version hashes, timestamps/status/error category, latency, tokens/GPU-time/video-seconds, known/unknown remaining quota and cost even at zero. Do not log credentials, bearer URLs or arbitrary raw provider payloads. Log shipping is local/database summary plus bounded blobs; no mandatory paid tracing.
 
-| Option | Benefit | Cost / reason not selected |
-| --- | --- | --- |
-| Foreground serial executor | Fewest dependencies, clear failure/restart model, predictable RAM | Creator must keep process/laptop awake; restart/resume is explicit. |
-| SQLite-backed worker daemon | Dashboard can submit durable jobs; continuous reminder polling | Additional process lifecycle, locking and startup management. Add when dashboard needs it. |
-| RQ/Celery + Redis | Multiple workers, mature broker machinery | Broker service, retries and operating complexity exceed single-user need. |
-| APScheduler alone | Time-triggered tasks | Not a substitute for stage checkpoints or side-effect idempotency; scheduling is Phase 4. |
-| Temporal/Prefect | Rich durable/distributed execution | Service/framework burden; reconsider with [ADR-0002](ADR-0002-workflow-and-agent-boundaries.md). |
+## Alternatives / trade-offs
 
-Phase 0 acceptance must demonstrate restart/resume, intact completed-artifact reuse, failure visibility, no safety-bypass retry and no duplicate local draft/reminder IDs. Live process kill/media timeout behavior is additionally tested before real rendering in Phase 2. This is an application design, not a claim that a foreground process runs while the laptop is asleep.
+Foreground execution remains useful for development but is superseded for unattended deployment. RQ/Celery adds a broker before it is needed. APScheduler alone does not replace checkpoints/job reconciliation. Temporal/Prefect can replace the executor when multi-host durable execution warrants their operating cost. Render Free cannot be assumed to provide this worker: see [hosting ADR](ADR-0011-free-cloud-hosting.md).
+
+Required checks: restart after accepted submission before checkpoint; restart during polling/assembly; duplicate callback; stale lease; quota rollover; signed-link expiry; only failed scene retried; no intermediate human-input edge; no auto-publication.

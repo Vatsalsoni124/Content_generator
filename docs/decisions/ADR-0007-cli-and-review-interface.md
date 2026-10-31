@@ -1,40 +1,25 @@
-# ADR-0007: CLI first and an explicit draft/export boundary
+# ADR-0007: CLI first and human interaction only at final posting
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: Phase 0 needs an inspectable offline pipeline, not a web product. “Draft” means different things to local storage, YouTube and Meta; content review approval must never authorize automatic public release.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Start with stdlib argparse CLI. Planned commands: `content-generator run --dry-run`, `content-generator list-runs`, `content-generator show-run <id>`; also `run --dry-run --resume <id>` for interrupted mock runs. JSON-friendly output plus human-readable summaries expose stage/variant failures, artifact locations, costs/quota and review state. Resume cannot change a run's frozen config in place.
+Keep planned CLI commands run --dry-run, list-runs, show-run <id>, plus operational resume. Cloud timer normally launches/resumes work automatically. Dry-run is offline with mocks and cannot create publishable media/live calendar events. Choose the final-posting dashboard framework only after CLI exit checks; a small authenticated service exposes health/job/callback endpoints when hosted execution is implemented.
 
-The **canonical draft is local**: video/thumbnail references plus title, description, tags, captions, attribution, licence evidence, synthetic-disclosure decision and QA report. Phase 0 uses mock drafts marked ineligible for upload. Later a review screen presents actual video/audio and all blocked reasons, supports adult approve/reject, and records the reviewed bundle digest.
+No human approval, prompt editing, manual scene upload or narration recording occurs between topic choice and ready_for_publish. Automatic judges/retries either produce a complete draft package or a durable wait/block. An infrastructure/error status is visible for diagnosis, not a routine invitation to approve an unsafe result.
 
-**Defer selecting or scaffolding the dashboard stack until the CLI checks pass.** Evaluate a small server-rendered FastAPI/HTML app versus Streamlit then. It binds to loopback, has no child accounts/analytics, cannot read arbitrary local files, and must protect mutations against cross-site requests. Any remote/multi-user exposure requires a separate ADR. Media playback, accessibility, pending/blocked distinctions and approval invalidation matter more than frontend complexity.
+At final posting, the adult can view the film and its automatic QA, title/description/tags, thumbnail, captions, rights and synthetic-disclosure checklist and decide whether to publish. Approval binds that exact bundle digest only here. No approval record means no human decision; an automated score cannot forge one. Any bound change triggers automatic revalidation and invalidates the old final decision.
 
-Provider capabilities describe reality instead of requiring every platform to implement a fictitious `save_draft` operation:
+Canonical draft lives in private managed object storage plus Postgres. Capability names distinguish private_export, private_upload, native_draft, unpublished_container and disclosure-field support. A provider must not promise save_draft universally. Final workflow must not demand the owner collect scenes or finish intermediate edits.
 
-| Capability | Permitted meaning / boundary |
-| --- | --- |
-| `local_export` | Write reviewed package; adult uploads with platform UI. Universal baseline. |
-| `private_upload` | Later YouTube adapter only after verification; explicitly private, no `publishAt`, read back status. Private upload is not a promise of a native unfinished Studio draft. |
-| `native_draft` | False/unknown unless documented and tested for that API version/account. Unknown cannot be treated as supported. |
-| `unpublished_container` | A preparation object, not a durable native draft. Expiry and ability to finish manually must be verified. |
-| `synthetic_disclosure` | Supported fields/methods declared by platform/version; otherwise mandatory manual field checklist. No invented request attributes. |
+YouTube private upload is a later adapter: explicitly private, no publishAt, no reliance on audit/private-lock behavior while current/historical docs conflict. Meta's media_publish and Facebook scheduled publication are not draft preparation. An Instagram container is not proven durable native-draft interoperability, and share_to_feed=false still publishes a Reel. Preserve separate login/account/app-review requirements from the research.
 
-No v1 public/unlisted upload, `media_publish`, Page publish mutation, or platform automatic scheduling request exists in the application's callable providers. An adult clicking approve inside this tool is **content approval**, not the final publish click; final publishing occurs in YouTube/Meta's own interface. Reminders can invite that action but never execute it.
+The human performs the final publish action in the platform interface; graph jobs/reminders cannot make a post public. Where native draft/private APIs cannot support that flow, keep an exported ready-to-post package and include upload/metadata/disclosure completion within the final posting stage. Do not claim a one-click native draft path until it is verified. This is the only routine human stage.
 
-YouTube's current insert reference conflicts with historical private-lock/audit guidance. Always send private and verify actual project policy before enabling uploads. API compliance audits, quota extensions and OAuth verification are distinct. A private-locked upload may also prevent the owner publishing it; do not promise manual release before resolving the restriction.
+Hosted UI is adult-only: authenticate/authorize the creator, keep secrets/server storage access on the server, validate file references, use private short-lived download links and protect mutations against CSRF. Global viewers consume exported videos, not the internal creator tool. Remote/multi-operator access needs explicit permissions; no public generation endpoint.
 
-Meta's professional-account APIs can publish via container/finalization, but native draft interoperability is not established. `share_to_feed=false` still produces a Reel, not a private draft. Facebook Login's linked Page requirement is not generalized to Instagram Login. Current app review/business verification, container expiry and endpoint-specific unpublished/scheduled support remain Phase 5 spikes. No public asset-hosting step is introduced merely to prepare a private local draft.
+## Alternatives / trade-offs
 
-## Alternatives and trade-offs
+CLI-first makes state/recovery testable before a UI. Dashboard-first prematurely chooses a stack. A separate mid-pipeline approval queue conflicts with the revised requirement. Fully automatic publication conflicts with the retained human-final-publish rule. Native platform drafts are an optional capability, not a universal assumption.
 
-| Option | Benefit | Cost / reason not selected |
-| --- | --- | --- |
-| CLI first | Minimal dependencies; scripts/tests and troubleshooting work offline | Less comfortable media review until Phase 3. |
-| Dashboard first | Immediate visual review and controls | Delays pipeline contracts; prematurely picks a web stack. |
-| Desktop/Electron app | Polished local media experience | Packaging/updates and extra runtime too early. |
-| Platform-native drafts first | Reduces manual export where truly supported | Unverified semantics/review requirements can violate the manual publish invariant. |
-
-Revisit UI technology after the complete CLI dry-run is verified. Revisit publishing only with a documented test-account capability matrix. Sources checked 2026-10-31: [YouTube insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert), [API history](https://developers.google.com/youtube/data/revision_history), [developer policies](https://developers.google.com/youtube/terms/developer-policies), [Meta-owned Instagram collection](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api).
+Evidence checked 2026-10-31: [YouTube upload](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert), [history](https://developers.google.com/youtube/data/revision_history), [Meta-owned collection](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api). Unresolved fields/entitlements remain marked in the research.

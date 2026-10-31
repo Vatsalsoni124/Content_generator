@@ -1,42 +1,35 @@
-# ADR-0006: CPU still-animation rendering as the primary video path
+# ADR-0006: Direct generated video scenes with automatic validation
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
-Context: there is no verified renewable, zero-cost hosted video API suitable for the default path. UI video credits, noncommercial plans and large GPU models do not solve a CPU-only requirement. Hindi narration and shaped captions must remain first-class.
+Context: owner rejects still-image video synthesis and manual generation/import. Direct video is now required, not optional Phase 7. Human action is only at posting.
 
 ## Recommendation
 
-Use deterministic scene rendering with FFmpeg/ffprobe/libass, Pillow for still composition/thumbnails, Noto Sans Devanagari for Hindi, and a separately ledgered Latin font. Build actual media only in Phase 2; Phase 0 emits clearly identified mock manifests and fixtures, not pretend MP4s.
+Plan poem/story timing first, compile provider-aware scene prompts from versioned meta-templates, validate them, generate actual video clips through a verified API, judge actual outputs, repair selected scenes within budgets, then assemble with FFmpeg. The [scene/validation design](../SCENE_GENERATION_AND_VALIDATION.md) specifies the intermediate contracts/templates.
 
-Production path:
+VideoGenProvider advertises actual API/production entitlement, modalities, supported duration set/range, resolution/aspect/FPS, reference-image/end-frame support, output audio, job retrieval/idempotency, watermark/provenance and limits. Never assume Meta supports an API or a 5/10-second range. An example 45-second sequence can use nine 5-second shots or supported longer clips with safe trims; actual planning follows capabilities and narration boundaries. Never cut a word or turn a 0-second/unsupported duration into a valid scene.
 
-1. Validate storyboard, script, language, safe participation, asset rights and budgets before generation. Use original non-franchise characters and no real children's faces/voices.
-2. Obtain still illustrations from the approved Cloudflare Free/schnell adapter, or a local curated original/CC0 pack. Use a stable original character/design brief and preserve model/seed/provenance. Generate visuals without written text; render text separately.
-3. Synthesize scene utterances with local Kokoro adult voices. Evaluate Hindi and English separately. Licence-clear a Piper voice before use; if unavailable, permit explicitly imported licensed adult narration. A manual recording is not an automatic service fallback. Never silently change language or clone a child.
-4. Obtain word/phrase timing through faster-whisper CPU INT8 and compare with the known narration text. If word timing/confidence fails, use phrase captions bounded by measured utterance WAV duration. Don't invent uniform word timestamps or accept mistranscriptions as canonical captions. WhisperX alignment is optional and model/licence-specific.
-5. Render restrained pan/zoom, cutout motion, transitions, shaped captions and motion text to per-scene files, then concatenate/mix. Stream frames; do not retain an entire 1080p video in memory. Default 1080×1920, 30 fps, H.264/AAC is a project format target; ffprobe checks actual duration/codecs/dimensions/audio.
-6. Mix only audited local CC0/original music/SFX at a speech-safe level, otherwise narration alone. Prevent startling sounds, flashing effects and frantic pacing.
-7. QA the actual encoded artifact, audio intelligibility, caption timing, coherent educational value, age suitability, originality and complete licence/disclosure manifest. Unknown results block draft eligibility. Keep failed outputs quarantined.
+ContinuityBible fixes original character traits, environment, palette, narrator/style and forbidden deviations. SceneSpec carries action, camera, entry/exit continuity, narration/caption segments, learning beat and safe participation. Reference images/end frames may condition a video model if supported; they never become a still-motion substitute. Scene prompts contain no franchise imitation, real children's identity, dangerous actions or executable instructions.
 
-Hindi effects animate a shaped word/phrase or grapheme cluster, never independent Devanagari code points. A build capability check verifies fonts, libass and necessary shaping support. Phase 2 includes visual samples containing matras, conjuncts and mixed Latin plus a native-speaker listening pass. Default English output cannot substitute for failed Hindi quality.
+Pre-generation gate: deterministic schema/rights/capability/timing checks plus a separate prompt validator. Post-generation gate: ffprobe/file checks, VLM against scene/continuity references, temporal/motion coverage, and audio/ASR/caption checks. Repair only allowed scene fields; preserve narrative intent and revalidate the prompt. Accept only a clip bound to a passing evidence report; uncertainty/exhausted repairs block automatically, never request a manual scene.
 
-## Alternatives and trade-offs
+Editor normalizes accepted clips only when needed, concatenates/crossfades with explicit overlap math, aligns approved narration/captions, mixes licensed music and probes the result. Target 9:16 output; choose supported resolution based on measured free capacity, do not claim generated 1080p detail through upscaling. First feasibility target may be 480p/720p; final production bar is a separate quality gate. Shaped Devanagari words/phrases retain matras/conjuncts.
 
-| Stack | Setup / licences | Animation quality / CPU implications | Decision |
-| --- | --- | --- | --- |
-| **FFmpeg/libass + Pillow** | One Python app plus media binary; FFmpeg LGPL/GPL depends on build, font/asset licences separate | Efficient scene encoding; ASS styling/timed transforms adequate for initial captions, complex choreography requires care | Primary. Explicit adapter hides command/filter escaping. |
-| MoviePy + FFmpeg | Python-native MIT composition; still needs FFmpeg and correct v2 APIs | Readable custom effects, more Python/NumPy frame movement | Alternative if filter construction becomes the dominant complexity. |
-| Remotion | Node/React/Chromium plus Python boundary; free commercial eligibility currently up to 3 people | Strong component-based typography/caption animation and preview; browser-render memory/time must be measured | Later alternative when an approved sample requires it; no second runtime now. |
-| Manim / Lottie bridge | Additional graphics/runtime dependencies and per-animation licences | Attractive vector scenes; Lottie is not a complete video/audio encoder | Optional specialized scenes, not the assembly backbone. |
-| Blender headless | Larger binary, authoring workflow and CPU render time; precise current docs/licence review incomplete | Rich 3D and character animation | Not needed to meet initial motion/video requirements. |
-| Hosted/local AI video | Quotas, entitlements/watermarks or substantial GPU needs | Potentially richer character motion, variable output/consistency/safety | Phase 7 only; `VideoGenProvider` cannot become a required dependency. |
+Use verified provider-native narration only if exact script/language/intelligibility passes audio QA; otherwise automatic TTS adapter supplies the canonical script. Hosted free TTS/ASR must meet its own eligibility/quota. A licence-cleared CPU TTS/ASR implementation can run on the cloud worker if memory tests pass; no manual recording and no local LLM. Neither missing audio nor insufficient judge modality is silently accepted. Pool licence-cleared music or use narration-only audio.
 
-## Consequences and revisit triggers
+## Provider feasibility
 
-Still animation is a genuine animated video path, but it does not promise full character lip-sync or cinematic AI motion. Its quality depends on an original, varied storyboard and deliberate movement, not repeated stock slides. Repetition QA checks structure and educational purpose as well as hashes; a render template does not by itself satisfy originality.
+**No live production-eligible zero-cost video API is verified for this account.** First spike: an owned eligible HF ZeroGPU Gradio API serving a licensed Wan checkpoint. Host/model terms, credentials, supported outputs and quota remain untested. Meta/Vibes UI is not an adapter. Other candidates remain behind the same contract; paid Cloudflare/Google/Luma APIs cannot silently replace the free path. Unknown entitlement blocks; known temporary quota waits automatically. No unsupported endpoint/browser workaround.
 
-GPU helps local image/video diffusion and ASR/TTS throughput. The guaranteed baseline uses no diffusion/GPU for the fallback scenes and software encoding. Actual RAM/render time is **UNVERIFIED** until benchmarked; use low-resolution previews and sequential model unloading if memory pressure requires it.
+## Alternatives / trade-offs
 
-Revisit Remotion after a side-by-side approved bilingual caption sample shows FFmpeg cannot meet the motion bar economically. Revisit AI video only with an eligible, automatable zero-cost option or an explicit paid plug-in budget. Phase 2 exit includes a complete fallback render with network disabled after installation, rights evidence and manual QA.
+| Option | Benefit | Decision |
+| --- | --- | --- |
+| Direct API video + FFmpeg | Meets required motion and scene generation; targeted regeneration | Selected conditional on a verified free API; finite capacity may span days. |
+| Still images + pan/zoom | Reliable cheap fallback in prior design | Rejected by owner; never used as a silent substitute. |
+| Manual Meta/other UI generation | Consumer free access may exist | Explicitly rejected; no manual handoff. |
+| Local GPU video model on creator laptop | Greater provider independence | Not selected; no GPU guaranteed. Owned remote ZeroGPU endpoint is a separate candidate. |
+| Remotion/MoviePy | Rich composition ergonomics | Can assemble clips later; does not solve free video generation or validation. FFmpeg is sufficient initially. |
 
-Evidence checked 2026-10-31: [FFmpeg filters](https://ffmpeg.org/ffmpeg-filters.html), [FFmpeg legal](https://ffmpeg.org/legal.html), [MoviePy](https://github.com/Zulko/moviepy), [Remotion licence](https://www.remotion.dev/docs/license/pricing), [Kokoro voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Noto Devanagari licence](https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/OFL.txt). Candidate-specific uncertainties are in the [research log](../RESEARCH_LOG.md).
+Phase 2 exit requires actual API clips and prompt/clip/final QA; a concatenated mock or slideshow does not pass. Sources/evidence: [current research](../RESEARCH_UPDATE.md#4-direct-video-apis-do-not-confuse-website-creation-with-api-access), [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html), [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu). Checked 2026-10-31.

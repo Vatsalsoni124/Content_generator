@@ -1,44 +1,27 @@
-# ADR-0010: Conservative scheduling priors and aggregate channel feedback
+# ADR-0010: Global cohort analytics and automatic reminders
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: a new channel has no evidence for a personalized “best time.” Made-for-kids outputs cannot use comments or child profiles as a strategy signal. A posting-time recommendation must remain a reminder for the adult, never an automatic publication schedule.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Represent each suggestion as a timezone-aware `Reminder` proposal with source (`editorial_prior`, `benchmark`, `channel_metrics`), confidence, rationale and evidence window. Default zone is **Asia/Kolkata**; store UTC instants plus IANA timezone and local wall time. General timezone support uses standard zoneinfo plus timezone data where needed on Windows. No naive datetimes or host-timezone assumptions.
+Audience region is global; initial Hindi/English variants do not imply a country. Represent optional target regions/audience timezones separately from creator display timezone. Creator default display timezone can remain Asia/Kolkata from the owner's environment; it is not the global audience's best-time assumption. Store UTC instants plus IANA zone and source/rationale/confidence.
 
-Cold-start defaults: offer Friday 16:00–18:00 IST and weekend 10:00–11:00 IST as **low-confidence family/creator availability hypotheses**; stagger localized poem/story variants across different available days rather than burst-uploading four near-siblings. They are configurable editorial choices, not measured Indian-child behavior. Do not optimize late-night viewing for ages 4–7. Human can choose or dismiss suggestions, and an unreviewed/blocked draft gets no publish-ready reminder.
+Cold start: automatically select a configured creator-availability window, initially 18:00 creator-local time if none exists, labelled low-confidence editorial prior. Do not require a runtime human choice, invent a global optimum or optimize late-night child viewing. If specific target timezones are configured, compare family-friendly local windows without claiming child behavioral data. Stagger poem/story/localized siblings; no burst publication, and only reminders are scheduled. Global festival/calendar relevance must carry explicit region/year/source rather than assume an all-India school calendar.
 
-Buffer's original cross-channel analysis reports Shorts peaks on Friday at 16:00/18:00/19:00, plus broader evening patterns. Use as a weak prior only; do not transform a generic clock-time pattern into an asserted causal optimum for an Indian kids' channel. Weekend morning is our editorial hypothesis, not a cited Shorts result. Record benchmark URL/check date so an update does not silently rewrite old recommendations.
+Published general benchmark ranges may inform weak priors; Buffer's own dataset reports Shorts Friday 16:00/18:00/19:00. That is not evidence for all global children or each language/channel. Store URL/check date; do not convert general observations into causal claims or silently change previous schedules.
 
-In Phase 4, export an ICS event and keep a persistent due list. Event generation is idempotent locally; calendar import/dedup/alarm delivery is client-dependent and tested, not guaranteed. Optional Google Calendar sync upserts an event only after its permissions/quota/billing behavior is verified. Laptop sleep means local notifications may be missed; next launch shows overdue items. Calendar time is never copied into YouTube `publishAt` or Meta scheduled-post fields.
+Scheduling is automatic after final automated QA. A CalendarProvider creates an authenticated calendar event when a verified free integration is configured, with stable identity/upsert/reconciliation; a persistent due queue tracks actual attempts/delivery. ICS is an export artifact, **not a claimed unattended notification path unless subscription/import delivery is already configured**. No mid-run request to import a file. If calendar/reminder delivery is unavailable, report/retain pending delivery and retry; do not falsely mark reminded. No timer writes publishAt or posts publicly.
 
-## “Enough data” rule
+Metrics are authorized own-channel aggregates: actual human publication time, platform/channel/concept/locale/format, fixed observation window/definition, aggregate views/watch/retention where available, provenance and missing-data reason. No child/viewer IDs, comments, personal profiles or inferred child geography. New drafts have no engagement. Analytics changes cannot weaken content/safety/rights policy.
 
-Use authorized **own-channel aggregate metrics** only. Each row records channel/platform/video/concept/locale/format, actual human publication time, metric window/definition, aggregate views/watch time/retention where available, source/ingestion date and missing-data reason. No child/viewer identifiers, demographics profiling, comments or contact data. A recommendation change never weakens safety, originality or rights rules.
+## Enough-data rule
 
-Before using channel-based time ranking, require **for that channel × platform × language × format cohort**:
+For each channel x platform x language x format cohort: >=30 independent published concepts over >=8 weeks, complete 7-day windows; >=3 candidate time windows with >=10 videos and >=1,000 aggregate 7-day views each. Keep metric definitions/duration/category comparable; exclude known external promotion/missing windows transparently. Translations are not independent within a cohort. Don't pool languages silently to manufacture sample size.
 
-- At least 30 published variants spanning at least 8 weeks, each with a complete 7-day observation window.
-- At least 3 candidate time windows with at least 10 videos and 1,000 aggregate 7-day views per window. Count independent concepts: translated siblings are not independent evidence for the same cohort.
-- Stable metric definitions and comparable duration/category cohorts; late uploads, known external promotion and missing metric windows excluded with recorded reasons. No synthetic views for draft/unpublished items.
+Then rank window medians using qualified watch-time/retention and sample uncertainty; report no reliable difference when confounding/overlap dominates. These are project thresholds, not statistical proof. Missing values stay null. Until enough data exists, retain broad low-confidence choices. StrategyBrief feeds subsequent Scout/Planner/Scheduler automatically; no LLM guesses become empirical evidence.
 
-These are conservative project heuristics, not statistical proof. If a cohort fails a threshold, retain the low-confidence prior; do not pool English/Hindi or story/poem silently to manufacture sample size. Missing metrics remain null, and totals never imply a known age of the audience.
+## Alternatives / trade-offs
 
-Rank available windows using median 7-day qualified watch-time/retention measures with transparent sample counts and uncertainty. Compare fixed-duration cohorts so raw views alone do not reward longer content. If intervals overlap or topic/season/duration confounding dominates, report “no reliable difference” and retain a broad choice. No claim that observational posting-time correlation causes engagement. Keep a small, owner-approved variety of safe time slots to continue learning; no multi-armed-bandit or child-targeted addictive optimization in v1.
+Fixed universal best-time rules ignore a global audience and channel evidence. LLM-only guessing invents confidence. Bandit/RL engagement optimization adds sparse-data complexity and inappropriate incentives. Priors plus gated aggregate analysis are slower but explainable. Free calendar/host suspension means timely delivery is not guaranteed; the durable queue catches up automatically when service returns.
 
-Analytics Strategist produces a `StrategyBrief` with evidence and bounded suggestions for topics, format balance and reminders. At run start, Scout receives the previous brief or explicit cold-start defaults; at run end, Analytics refreshes the next-run brief from prior published metrics. It never gives unpublished new drafts invented engagement. Phase 6 may add a separate metrics-ingestion command; no API ingestion feature is required in Phase 0.
-
-## Alternatives and trade-offs
-
-| Option | Benefit | Cost / reason not selected |
-| --- | --- | --- |
-| Priors → gated aggregate channel evidence | Useful on day one and honest about uncertainty | Slow learning for small separate cohorts; no magic optimal-time promise. |
-| Fixed generic “best time” forever | Simple | Ignores locale/format/channel evidence and may rely on non-transferable benchmarks. |
-| LLM guesses from trends | Easy narrative rationale | No empirical channel evidence; hallucinated confidence/seasonal assumptions. |
-| Automated bandit/reinforcement optimizer | Potential faster experimentation at scale | Sparse/confounded data and inappropriate engagement incentives; unnecessary complexity. |
-
-Revisit thresholds with actual channel volume and a documented analysis; preserve provenance and human choice. If aggregate metrics are unavailable or platform definitions change, fall back to owner-entered CSV and priors rather than scrape viewer data.
-
-Evidence checked 2026-10-31: [original Buffer analysis](https://buffer.com/resources/best-time-to-post-on-youtube/), [YouTube channel reports](https://developers.google.com/youtube/analytics/channel_reports), [made-for-kids limitations](https://support.google.com/youtube/answer/9527654), [Calendar quotas/pricing](https://developers.google.com/workspace/calendar/api/guides/quota), [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545).
+Checked 2026-10-31: [original Buffer analysis](https://buffer.com/resources/best-time-to-post-on-youtube/), [YouTube channel reports](https://developers.google.com/youtube/analytics/channel_reports), [Calendar quota/pricing](https://developers.google.com/workspace/calendar/api/guides/quota), [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545).

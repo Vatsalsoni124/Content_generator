@@ -1,41 +1,35 @@
-# ADR-0003: Typed hand-offs and persistent approval state
+# ADR-0003: Typed scene, job, judge and final-publication state
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: poem/story and Hindi/English variants must not be lost or mixed between stages. Free-form agent messages and boolean “approved” flags do not provide a reliable contract.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Use Pydantic v2 models as the single source for hand-offs and export their JSON Schema. Reject extra fields and validate at every provider/stage/storage boundary. Use canonical JSON serialization, explicit `schema_version`, UTC-aware timestamps, language/format IDs, and artifact references with hashes. Permit JSON's documented representations for UUID/date-time values through a single validated JSON-loading path; do not claim strict Python-object validation and JSON parsing are identical.
+Pydantic v2 is the single source for versioned JSON hand-offs. Reject extra fields and invalid references, use UTC-aware timestamps, stable concept/variant/scene IDs and immutable hashed artifacts. Freeze model/host/prompt/schema/config versions per attempt. `hi`/`en` do not imply audience geography.
 
-Proposed hand-off chain (full field definitions follow after approval):
-
-| Stage | Typed input | Typed output |
+| Role/subgraph | Input | Output |
 | --- | --- | --- |
-| Trend Scout | `RunRequest`, `ChannelConfig`, prior `StrategyBrief` or explicit cold-start default | `TrendBrief`: sourced candidates, freshness, observed/calendar/evergreen evidence type |
-| Topic Researcher | `TrendBrief`, `ChannelConfig` | `ResearchBrief`: one `Topic`, verified facts/sources, original concept constraints |
-| Content Planner | `ResearchBrief`, `ChannelConfig` | `ContentBundle`: one poem and one story per selected locale, each with `ContentPlan`, `Script`, `Storyboard`, captions |
-| Asset Generator | `ContentBundle`, validated preflight `SafetyReport` | `AssetBundle`: original bundle + `Asset`/`LicenceEntry` records and narration/alignment manifest |
-| Video Editor | `AssetBundle` | `RenderedBundle`: original identifiers/plans + media references, technical probe and provenance |
-| QA/Safety Reviewer | `RenderedBundle`, prior originality history | `ReviewBundle`: rendered references + per-variant blocking `SafetyReport` |
-| Draft/Scheduler | `ReviewBundle`, scheduling policy | `DraftBundle`: only passed variants as pending-review `VideoDraft`, metadata/disclosure/rights manifests, `Reminder` proposals; blocked variants retain reasons |
-| Analytics Strategist | `DraftBundle`, permitted prior `Metric` snapshot | `StrategyBrief`: next-run recommendations, confidence, evidence and cold-start flag |
+| Trend Scout | RunRequest, ChannelConfig, prior StrategyBrief | TrendBrief: region/global scope, sources, freshness/evidence type |
+| Topic Researcher | TrendBrief, ChannelConfig | ResearchBrief: one Topic, facts/sources/cultural constraints |
+| Content Planner | ResearchBrief, locales | ContentBundle: poem/story per locale, Script/Storyboard/SceneSpec/ContinuityBible |
+| Scene Prompt Compiler | SceneSpec, ContinuityBible, ProviderCapabilities, template | ScenePromptBundle: semantic prompt, supported payload, provenance |
+| QA prompt judge | ScenePromptBundle, policy/rubric | PromptValidationReport: rule verdicts/evidence, allowed repair codes |
+| Asset Generator | Validated prompts, quota/storage reservations | GenerationJob receipts, then SceneClip/AudioAsset/LicenceEntry |
+| QA scene judge | Actual clip, SceneSpec, continuity/audio references | SceneJudgeReport: timestamp/frame/audio evidence, verdict, coverage/confidence |
+| Video Editor | AcceptedSceneBundle, narration/captions | RenderedBundle: ordered movie, technical probe, captions/audio provenance |
+| QA final judge | RenderedBundle, scene reports, originality history | FinalQAReport bound to actual output digest |
+| Draft/Scheduler | Passed FinalQAReport, metadata/rights/disclosures, scheduling policy | DraftBundle: ready_for_publish variants and automated Reminder status |
+| Analytics Strategist | DraftBundle, prior published aggregate Metrics | Next StrategyBrief, never fictional draft views |
 
-No agent needs a hidden copy of another agent's chat. Bundles carry references to prior immutable outputs rather than duplicating large media. Each scene/utterance/asset has a stable ID; locale variants share a concept ID but keep different script/audio/caption identities. Validate exact pair cardinality for each requested locale, unique IDs, referenced scenes/assets and ordered non-overlapping timestamps.
+Additional entities: GenerationJob, ScenePrompt, SceneClip, PromptValidationReport, SceneJudgeReport, ContinuityBible, CapacityReservation, RetentionRecord, StepAttempt and UsageRecord. Bundles reference prior immutable outputs without duplicating media/chat. Full examples/schemas follow after approval; the [scene design](../SCENE_GENERATION_AND_VALIDATION.md) gives the reviewable schema sketch now.
 
-Additional persisted entities: `Run`, `StepAttempt`, `UsageRecord`, `Approval`, `Reminder`, `Metric`, `LicenceEntry`. Required prompt/config/provider/model/seed hashes are attached to outputs. Unknown quotas/cost/timestamps remain explicitly unknown, not fabricated zero values.
+Validate one poem/story per selected locale, ordered scenes covering narration, positive provider-supported generation durations, and distinct requested clip duration versus final timeline duration. Never change a scene's educational meaning silently to fit a provider limit.
 
-Run states: `pending`, `running`, `failed`, `blocked`, `awaiting_review`, `approved`, `rejected`. An all-blocked bundle produces no draft. Mixed results are represented per variant with an aggregate `awaiting_review` run and visible blocked-variant reasons; the required deliverable pair is not reported wholly successful. A resumed run cannot reset a blocked state without a new validated revision.
+Run states: pending, running, waiting_quota, waiting_provider, blocked_provider_unavailable, blocked_quality, blocked_capacity, failed, ready_for_publish, published. Per-variant status exposes partial results; a missing required sibling is not a complete pair. Technical retry, quota wait and semantic regeneration budgets are separate.
 
-`Approval` binds an adult decision to a digest of media, captions, metadata, licence evidence, safety report and disclosure manifest. Changes invalidate approval and reminders/private-upload eligibility. QA cannot create approvals; a mock draft is permanently `dry_run` and ineligible for platform upload. Hard safety/rights failures cannot be overridden by approval; fix and re-review instead.
+Approval is **final-posting only**, binding media/captions/metadata/rights/disclosure digest and adult decision/time. QA records are automatic evaluations, not human approvals. No earlier creative approval queue. Any bound change revokes readiness and causes automatic revalidation. Dry-run variants cannot upload/publish. No public-publish graph node exists.
 
-## Alternatives and trade-offs
+Provider receipts include opaque job/request ID, payload hash, status, known/unknown usage/quota and cost/currency. Reconcile unknown outcomes before resubmit. Signed URLs/secrets are not canonical object identities. Judge output is untrusted data and cannot choose commands, arbitrary paths or provider credentials.
 
-| Option | Advantage | Why not selected |
-| --- | --- | --- |
-| Pydantic models + versioned JSON | Runtime validation, readable fixtures, generated schemas, Python ergonomics | Adds one core dependency and schema-migration responsibility. |
-| Dicts / free-form agent messages | Fast prototypes | Missing/renamed fields and unvalidated references fail late; weak auditability. |
-| Dataclasses + hand validation | Standard library, strong static typing possible | Reimplements recursive parsing/schema/error reporting that is explicitly needed here. |
-| Protobuf/Avro event bus | Strong cross-language contracts | Schema compiler/message infrastructure adds no value to one process. |
+## Alternatives / trade-offs
 
-Revisit binary/message-bus contracts only for an actual second service. Evidence checked 2026-10-31: [Pydantic strict validation](https://docs.pydantic.dev/latest/concepts/strict_mode/). Contract and approval semantics above are project decisions, not features supplied automatically by Pydantic.
+Pydantic/JSON adds schema evolution work but gives required runtime validation and readable fixtures. Free-form dict/chat hand-offs fail late on job, duration and evidence fields. Dataclasses plus hand parsing duplicate required validation/schema tooling. Protobuf/event-bus contracts add unnecessary compiler/broker scope. No framework supplies child-safety or final approval semantics automatically.

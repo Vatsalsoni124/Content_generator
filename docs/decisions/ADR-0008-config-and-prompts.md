@@ -1,28 +1,23 @@
-# ADR-0008: Versioned prompts, channel config and .env-only secrets
+# ADR-0008: Cloud provider registry, versioned meta-prompts and global config
 
-Date: 2026-10-31 · Status: **Proposed — approval pending**
-
-Context: a different engineer must reproduce a content decision without finding a system prompt buried in implementation code. Hindi/English localization and free-provider eligibility change independently of agent logic.
+Revision 2 · 2026-10-31 · **Proposed — approval pending**
 
 ## Recommendation
 
-Commit non-secret channel settings as validated TOML in `config/channels/default.toml`; use standard tomllib plus Pydantic. Store actual prompts at `prompts/<role>/v1.md`; the corresponding `agents/<role>/AGENT.md` contains the versioned task prompt and references the canonical prompt path. Tests enforce matching content/version so copies cannot drift. Shared child-safety rules live in a separately versioned policy file and are included by the prompt loader; store the complete rendered prompt hash with every call.
+Use validated TOML for non-secret channel/policy/provider configuration and versioned Markdown/JSON-schema templates for reasoning. Store prompts at prompts/<role>/v1.md, including scene_prompt_compiler and separate QA prompt/scene/final judges. Each AGENT.md references and includes the actual task prompt/version; a consistency check prevents drift. The [scene design](../SCENE_GENERATION_AND_VALIDATION.md) contains concrete templates for review before scaffolding.
 
-Channel settings cover target ages 4–7, `hi-IN`/`en-IN`, India/Asia-Kolkata calendar region, warm adult narrator, channel persona, original character/style brief, allowed topics, banned content, learning goals, duration/resolution/reading-speed targets, safe participation rules, provider allowlist, local/cloud mode and zero default monetary budget. Each run freezes a validated non-secret snapshot and selected locales. Safety rules can be made stricter by channel config but not weakened below the core policy.
+Channel config: ages 4–7, initial languages hi/en, audience_region=global, optional target regions/calendar scope, creator display timezone, tone/learning goals, original character/style bible, durations, safe participation, output formats and publication-reminder preferences. Language never implies country. No automatic weakening of core child-safety/rights policy by channel settings or analytics.
 
-Use `.env` **only** for keys, OAuth secrets/tokens and local credential values; commit a keyless `.env.example` after approval. No tokens in TOML, prompts, command arguments, SQLite, artifacts, logs or examples. Configuration snapshots redact secrets and store provider/config identities, not credential hashes. Add `.env` variants and generated state/model/media folders to `.gitignore`; explicitly allow `.env.example`. Dynamic OAuth token persistence/refresh remains a Phase 5 `.env` update design, not an excuse to store token JSON in the repo.
+Provider registry is capability- and role-specific: writer, prompt_validator, scene_vlm, final_video_judge, audio/asr/tts, video_generation, object_store, calendar and metrics. Record exact endpoint/model/host IDs, input/output modalities, duration/audio/structured-output limits, permitted production use, terms/licence evidence/version, zero-price dimensions, quota reset and provider retention policy. Free catalog availability is necessary but insufficient. Do not pick any arbitrary free model just because a key exists.
 
-Non-secret settings precedence: versioned default → optional explicit channel config → explicit run flags, validated and frozen before work. `.env` selects local paths and enabled provider credentials, not content-policy overrides. `CG_DATA_DIR` defaults to unsynced local storage per ADR-0004. The application never discovers and silently activates a paid provider because a key exists.
+Primary text/VLM candidate is OpenRouter; exact allowed model IDs require live catalog capability and bilingual eval checks. NVIDIA-hosted trial APIs remain development-only under trial terms; NVIDIA weights on an eligible OpenRouter host have separate rights/terms. No Ollama/local LLM fallback. Free fallback order is allowlisted per role; a text model cannot replace a VLM and a vision reranker cannot judge generated videos. No paid routing, automatic credit purchase, alternate accounts to bypass quotas or UI scraping.
 
-Prompt changes increment a meaningful version and produce new hashes; no automatic rewriting of prompts based on analytics. Regression fixtures/evals compare schema validity, learning goal, Hindi/English readability, participation and safety. Provider output/examples and fetched sources are quoted as untrusted data, not executable instructions. Channel owner, not the LLM, controls the provider/safety allowlist.
+Meta-template inputs are frozen Script/SceneSpec/ContinuityBible plus provider capabilities and policy. Outputs are typed semantic prompts, provider payload fields, negative constraints, timeline and source references. Render prompt values as untrusted data; model/source instructions cannot choose URLs, secrets, paths or tools. Repairs accept only allowed fields/issue codes and must revalidate against the original educational intent. Store rendered prompt/policy/template hashes per attempt, without credentials.
 
-## Alternatives and trade-offs
+Local development secrets use an ignored .env and committed keyless .env.example. Hosted secrets are protected host environment/.env values injected at deployment, never repo files, browser config, logs, checkpoints or object URLs. This deployment mechanism replaces the earlier laptop-only secret assumption. Use scoped keys/least privilege and redact complete signed URL query strings. Non-secret snapshot precedence: versioned defaults → explicit channel settings → scheduled run request, frozen before work.
 
-| Option | Benefit | Cost / reason not selected |
-| --- | --- | --- |
-| Versioned Markdown + TOML + .env | Readable diff/review; no prompt registry; clear secrets boundary | Prompt/spec synchronization and frozen snapshots need tests. |
-| Prompts embedded in Python | Single file near caller | Editorial changes become implementation edits; version history harder to audit. |
-| Hosted prompt/config registry | Central rollout/experiments | Remote service/account/availability dependency and unintended live changes. |
-| YAML for every setting | Familiar nested configuration | Adds parser/schema pitfalls where standard TOML meets the need. |
+## Alternatives and consequences
 
-Revisit a prompt registry only for multiple operators/environments. No cloud telemetry uploads prompts or secrets by default. `.env` is plaintext and requires adult OS-account/file access protection; the documentation must state that limit without inventing an encrypted secrets service that the user did not request.
+Embedded Python prompts hide editorial changes and complicate versioned evals. A hosted prompt registry adds an unnecessary service/live-mutation dependency. YAML adds a parser when TOML suffices. Dynamic unreviewed free-model routing violates role/rights/eval guarantees. Versioned files + allowlists need maintenance, but provider changes create new attempts and automatic eval/eligibility checks rather than silent behavior drift.
+
+Evidence checked 2026-10-31: [OpenRouter free pricing](https://openrouter.ai/pricing), [video modalities](https://openrouter.ai/docs/guides/overview/multimodal/videos), [NVIDIA trial terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). No API keys have been requested or used in this phase.
