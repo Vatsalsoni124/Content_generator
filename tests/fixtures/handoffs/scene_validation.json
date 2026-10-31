@@ -1,0 +1,989 @@
+{
+  "schema_version": 1,
+  "assets": {
+    "schema_version": 1,
+    "prompts": {
+      "schema_version": 1,
+      "content": {
+        "schema_version": 1,
+        "research": {
+          "schema_version": 1,
+          "topic": {
+            "schema_version": 1,
+            "topic_id": "rain-counting",
+            "title": "Three gentle raindrops",
+            "learning_goal": "Count three drops and notice a garden",
+            "evidence_type": "evergreen",
+            "sources": []
+          },
+          "facts": [
+            "This is an authored mock, not a trend."
+          ],
+          "scope": "global"
+        },
+        "locales": [
+          "en"
+        ],
+        "plans": [
+          {
+            "schema_version": 1,
+            "concept_id": "poem",
+            "variant_id": "poem-en",
+            "locale": "en",
+            "format": "poem",
+            "title": "poem: three gentle raindrops",
+            "learning_goal": "Count three drops and notice a garden",
+            "script": {
+              "schema_version": 1,
+              "narration": [
+                "Can you spot a raindrop?",
+                "One, two, three: drops dance gently.",
+                "Our flower waves goodbye."
+              ],
+              "captions": [
+                "Can you spot a raindrop?",
+                "One, two, three: drops dance gently.",
+                "Our flower waves goodbye."
+              ]
+            },
+            "storyboard": {
+              "schema_version": 1,
+              "scenes": [
+                {
+                  "schema_version": 1,
+                  "scene_id": "poem-en-0",
+                  "variant_id": "poem-en",
+                  "start_ms": 0,
+                  "end_ms": 5000,
+                  "narration": "Can you spot a raindrop?",
+                  "caption": "Can you spot a raindrop?",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                },
+                {
+                  "schema_version": 1,
+                  "scene_id": "poem-en-1",
+                  "variant_id": "poem-en",
+                  "start_ms": 5000,
+                  "end_ms": 10000,
+                  "narration": "One, two, three: drops dance gently.",
+                  "caption": "One, two, three: drops dance gently.",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                },
+                {
+                  "schema_version": 1,
+                  "scene_id": "poem-en-2",
+                  "variant_id": "poem-en",
+                  "start_ms": 10000,
+                  "end_ms": 15000,
+                  "narration": "Our flower waves goodbye.",
+                  "caption": "Our flower waves goodbye.",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                }
+              ]
+            },
+            "continuity": {
+              "schema_version": 1,
+              "character_id": "drop_c1",
+              "appearance": "blue oval drop",
+              "setting": "small garden",
+              "visual_style": "soft original cartoon"
+            }
+          },
+          {
+            "schema_version": 1,
+            "concept_id": "story",
+            "variant_id": "story-en",
+            "locale": "en",
+            "format": "story",
+            "title": "story: three gentle raindrops",
+            "learning_goal": "Count three drops and notice a garden",
+            "script": {
+              "schema_version": 1,
+              "narration": [
+                "Where will the little drop land?",
+                "It visits the waiting flower.",
+                "The garden feels fresh. The end."
+              ],
+              "captions": [
+                "Where will the little drop land?",
+                "It visits the waiting flower.",
+                "The garden feels fresh. The end."
+              ]
+            },
+            "storyboard": {
+              "schema_version": 1,
+              "scenes": [
+                {
+                  "schema_version": 1,
+                  "scene_id": "story-en-0",
+                  "variant_id": "story-en",
+                  "start_ms": 0,
+                  "end_ms": 5000,
+                  "narration": "Where will the little drop land?",
+                  "caption": "Where will the little drop land?",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                },
+                {
+                  "schema_version": 1,
+                  "scene_id": "story-en-1",
+                  "variant_id": "story-en",
+                  "start_ms": 5000,
+                  "end_ms": 10000,
+                  "narration": "It visits the waiting flower.",
+                  "caption": "It visits the waiting flower.",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                },
+                {
+                  "schema_version": 1,
+                  "scene_id": "story-en-2",
+                  "variant_id": "story-en",
+                  "start_ms": 10000,
+                  "end_ms": 15000,
+                  "narration": "The garden feels fresh. The end.",
+                  "caption": "The garden feels fresh. The end.",
+                  "action": "A cartoon drop visits a flower.",
+                  "camera": "steady medium shot",
+                  "entry_state": "calm garden",
+                  "exit_state": "calm garden"
+                }
+              ]
+            },
+            "continuity": {
+              "schema_version": 1,
+              "character_id": "drop_c1",
+              "appearance": "blue oval drop",
+              "setting": "small garden",
+              "visual_style": "soft original cartoon"
+            }
+          }
+        ]
+      },
+      "capabilities": {
+        "schema_version": 1,
+        "provider": "mock-video",
+        "model": "fixture-v1",
+        "api_automatable": true,
+        "production_eligible": false,
+        "free": true,
+        "durations_ms": [
+          5000,
+          10000
+        ],
+        "modalities": [
+          "text",
+          "video",
+          "audio"
+        ],
+        "simulated": true
+      },
+      "prompts": [
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "poem-en-0",
+            "variant_id": "poem-en",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "narration": "Can you spot a raindrop?",
+            "caption": "Can you spot a raindrop?",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        },
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "poem-en-1",
+            "variant_id": "poem-en",
+            "start_ms": 5000,
+            "end_ms": 10000,
+            "narration": "One, two, three: drops dance gently.",
+            "caption": "One, two, three: drops dance gently.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        },
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "poem-en-2",
+            "variant_id": "poem-en",
+            "start_ms": 10000,
+            "end_ms": 15000,
+            "narration": "Our flower waves goodbye.",
+            "caption": "Our flower waves goodbye.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        },
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "story-en-0",
+            "variant_id": "story-en",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "narration": "Where will the little drop land?",
+            "caption": "Where will the little drop land?",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        },
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "story-en-1",
+            "variant_id": "story-en",
+            "start_ms": 5000,
+            "end_ms": 10000,
+            "narration": "It visits the waiting flower.",
+            "caption": "It visits the waiting flower.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        },
+        {
+          "schema_version": 1,
+          "scene": {
+            "schema_version": 1,
+            "scene_id": "story-en-2",
+            "variant_id": "story-en",
+            "start_ms": 10000,
+            "end_ms": 15000,
+            "narration": "The garden feels fresh. The end.",
+            "caption": "The garden feels fresh. The end.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          "semantic_prompt": "A cartoon drop visits a flower. Fixture revision 0.",
+          "negative_constraints": "No harm, child identity, franchise imitation or coercion.",
+          "generation_duration_ms": 5000,
+          "revision": 0,
+          "template_hash": "e6950b3a234aae6ba23739bfbbf4bdf2496299f2311846925efafd484859845d"
+        }
+      ]
+    },
+    "clips": [
+      {
+        "schema_version": 1,
+        "scene_id": "poem-en-0",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431",
+          "scene_id": "poem-en-0",
+          "provider_job_id": "mock-98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431",
+          "request_hash": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431-video.json",
+            "sha256": "f2e526b5c2dbd58c67dacbde3e8a95eff48448aa7a10a54f38dd961d115435c1",
+            "bytes": 506
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431-audio.json",
+            "sha256": "2e2fa900fe79f1382e74b2e5668fd7be1070b8f413ddd3fa7a2744e5eda2cea1",
+            "bytes": 166
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431",
+          "asset_id": "98f0f2e180e5bf978f2158d5410a52dcd7ae52949cd72aa3a523713716e04431-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "scene_id": "poem-en-1",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5",
+          "scene_id": "poem-en-1",
+          "provider_job_id": "mock-a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5",
+          "request_hash": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5-video.json",
+            "sha256": "472b18b9c35dfe32348f18fe3fb980c0008d91e539926753c56ebc5aebcf1414",
+            "bytes": 506
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5-audio.json",
+            "sha256": "f118d54e932941568e438b03f69977b8f1e931ade5485b0f711632644922f3c2",
+            "bytes": 178
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5",
+          "asset_id": "a0b3979a63d3f569f6f6dc3b2501a6cc270bca07fe0a92e0a2fca2b8cb7349c5-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "scene_id": "poem-en-2",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6",
+          "scene_id": "poem-en-2",
+          "provider_job_id": "mock-89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6",
+          "request_hash": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6-video.json",
+            "sha256": "adbe83027115247df15e9ed23375657e9dd7a133723f85a750947e93c1404485",
+            "bytes": 506
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6-audio.json",
+            "sha256": "c52a7a7e1fcd530fe7bcccc0df739cdb1c2dcfff675d8a709e8c3c24461a2d28",
+            "bytes": 167
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6",
+          "asset_id": "89ffd329ac1ec3357cafbd4519579de47d5d824a2c99e69b5c5dea5f07683ea6-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "scene_id": "story-en-0",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42",
+          "scene_id": "story-en-0",
+          "provider_job_id": "mock-e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42",
+          "request_hash": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42-video.json",
+            "sha256": "ea400b8d79766e8350f843e57e219c6641950443a2dee27b877ab3b71e7aa964",
+            "bytes": 507
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42-audio.json",
+            "sha256": "f6f9e7047b96770b7dfeadb72ccf8a72a3fd5d4a49117e368d55c1139b6fcbe5",
+            "bytes": 174
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42",
+          "asset_id": "e4f2380a822531de4a088965fa5481394b2031f2cf934718f5f1959b7f17ef42-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "scene_id": "story-en-1",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38",
+          "scene_id": "story-en-1",
+          "provider_job_id": "mock-47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38",
+          "request_hash": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38-video.json",
+            "sha256": "e2aea1e1a5a9741b11cf7356f6229f97d99bc702fc8af9725298d285d6211d2e",
+            "bytes": 507
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38-audio.json",
+            "sha256": "a8d84b9b50313fa46fc5afeb7e7818921a9abcaa28c28193ae214510e2e5238e",
+            "bytes": 171
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38",
+          "asset_id": "47178b8c7a2d69a918614a4317b27bd1de7a5917a37d17f003d84b902ba1ee38-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      },
+      {
+        "schema_version": 1,
+        "scene_id": "story-en-2",
+        "revision": 0,
+        "job": {
+          "schema_version": 1,
+          "job_id": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c",
+          "scene_id": "story-en-2",
+          "provider_job_id": "mock-faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c",
+          "request_hash": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c",
+          "state": "retrieved",
+          "outcome_known": true
+        },
+        "video": {
+          "schema_version": 1,
+          "asset_id": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c-video",
+          "kind": "scene_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c-video.json",
+            "sha256": "203eebdfa83eefa19d8c1416f55841239494248ec91328b732d26c78b4cdc715",
+            "bytes": 507
+          },
+          "simulated": true
+        },
+        "narration": {
+          "schema_version": 1,
+          "asset_id": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c-audio",
+          "kind": "narration_fixture",
+          "file": {
+            "schema_version": 1,
+            "path": "artifacts/faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c-audio.json",
+            "sha256": "8f9b2152b9dc5ea818ed4b418f027b7c809ff4090f68f1947e192f4f0b19a619",
+            "bytes": 174
+          },
+          "simulated": true
+        },
+        "licence": {
+          "schema_version": 1,
+          "licence_id": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c",
+          "asset_id": "faa770c760d3a388b1ff56663cc82c5bdee702a76cd78fd6410a9bc725fa4c8c-video",
+          "source": "mock://authored-fixture",
+          "author": "content_generator fixture",
+          "licence": "SIMULATED-NOT-A-PRODUCTION-LICENCE",
+          "commercial_use": true,
+          "modification_allowed": true,
+          "attribution": "Fixture only",
+          "evidence_hash": "f0e474a17e3e1598d8bb0a43b0cc5ce5cf1dbe08183a05590800244e45e67d78",
+          "checked_at": "2026-10-31T00:00:00Z",
+          "simulated": true
+        }
+      }
+    ]
+  },
+  "reports": {
+    "poem-en-0": {
+      "schema_version": 1,
+      "subject_hash": "d48a165c897e41faca951c86e3a5f152a84bcfb1bdb7bf700242eba45b1c69c2",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    },
+    "poem-en-1": {
+      "schema_version": 1,
+      "subject_hash": "ca0ed4ff738ba6e157b73e28e1b9641402ad3522e2f8a78b6e71fc8b87fb24cb",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    },
+    "poem-en-2": {
+      "schema_version": 1,
+      "subject_hash": "7a2fd057a36fa2df2b66cc17590843e70931c70c1658da12b3ddb942b4635d2d",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    },
+    "story-en-0": {
+      "schema_version": 1,
+      "subject_hash": "1dd34d7345be9dc8f7d29c43418a177c072a62050604f530259cac7c86cf86cf",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    },
+    "story-en-1": {
+      "schema_version": 1,
+      "subject_hash": "b31f5843954349412ab45d77f6a46833a4511a4dada717504c6ea0e511a0a293",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    },
+    "story-en-2": {
+      "schema_version": 1,
+      "subject_hash": "927f26565b6c3d857ea6d8c4d040e77b780053ea2ab062e7c398e81e54fe7256",
+      "verdict": "pass",
+      "rules": [
+        {
+          "schema_version": 1,
+          "rule": "age_appropriate",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "child_safety",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "non_manipulative",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "originality",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "privacy",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        },
+        {
+          "schema_version": 1,
+          "rule": "rights",
+          "verdict": "pass",
+          "evidence": "Authored simulated evidence; no real media was examined."
+        }
+      ],
+      "coverage": [
+        "video",
+        "audio",
+        "temporal"
+      ],
+      "evidence": "Simulated judge output, not production safety clearance.",
+      "quality_scores": {
+        "age": 3,
+        "coherence": 3,
+        "hook": 3,
+        "localization": 3,
+        "originality": 3
+      },
+      "confidence": 1.0,
+      "simulated": true
+    }
+  },
+  "repair_scene_ids": []
+}

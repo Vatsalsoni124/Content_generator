@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "drafts": [
+    {
+      "schema_version": 1,
+      "draft_id": "6d458437-44a6-4f9c-bf02-c16d780a3a3e-poem-en",
+      "variant_id": "poem-en",
+      "title": "poem: three gentle raindrops",
+      "description": "SIMULATED draft. No video generated. Not publishable.",
+      "hashtags": [
+        "#FixtureOnly"
+      ],
+      "video": {
+        "schema_version": 1,
+        "asset_id": "poem-en-movie",
+        "kind": "movie_fixture",
+        "file": {
+          "schema_version": 1,
+          "path": "artifacts/poem-en-movie.json",
+          "sha256": "2fead2820b85355158818bd4cfa24a06adc3b08d73a0bf44bfe3b4fbf079325a",
+          "bytes": 848
+        },
+        "simulated": true
+      },
+      "thumbnail": {
+        "schema_version": 1,
+        "asset_id": "poem-en-thumbnail",
+        "kind": "thumbnail_fixture",
+        "file": {
+          "schema_version": 1,
+          "path": "artifacts/poem-en-thumbnail.json",
+          "sha256": "6ad9c9cfdcbb438b97da481035c087361022550869b673bc606152ae6a9bf830",
+          "bytes": 90
+        },
+        "simulated": true
+      },
+      "qa_hash": "8f19bd4ba05d84ad2dc2deee204e795dafcade87d5ad27ff3636504675d1db19",
+      "licence_hashes": [
+        "46ab067cce60157f69f604a34de2e4f5b714da5bd8aaa159ab8cd45f76ce9c3c",
+        "93abe1cdf1f29da1f3ba55e0b88c33efde3fdcbcd44971e48f76349f5284bc07",
+        "211615b34e6913779a880186df5edbd7100dd2071679b988b0089c65f238a776"
+      ],
+      "made_for_kids": true,
+      "synthetic_disclosure": "Simulated provenance only; determine real platform fields in Phase 5.",
+      "dry_run": true,
+      "publishable": false
+    },
+    {
+      "schema_version": 1,
+      "draft_id": "6d458437-44a6-4f9c-bf02-c16d780a3a3e-story-en",
+      "variant_id": "story-en",
+      "title": "story: three gentle raindrops",
+      "description": "SIMULATED draft. No video generated. Not publishable.",
+      "hashtags": [
+        "#FixtureOnly"
+      ],
+      "video": {
+        "schema_version": 1,
+        "asset_id": "story-en-movie",
+        "kind": "movie_fixture",
+        "file": {
+          "schema_version": 1,
+          "path": "artifacts/story-en-movie.json",
+          "sha256": "f1c2a30d5b5dce8efeff2280ba46a062b7681c1a9e1c80f60dcdd5e9b5be412e",
+          "bytes": 849
+        },
+        "simulated": true
+      },
+      "thumbnail": {
+        "schema_version": 1,
+        "asset_id": "story-en-thumbnail",
+        "kind": "thumbnail_fixture",
+        "file": {
+          "schema_version": 1,
+          "path": "artifacts/story-en-thumbnail.json",
+          "sha256": "6ad9c9cfdcbb438b97da481035c087361022550869b673bc606152ae6a9bf830",
+          "bytes": 90
+        },
+        "simulated": true
+      },
+      "qa_hash": "8f19bd4ba05d84ad2dc2deee204e795dafcade87d5ad27ff3636504675d1db19",
+      "licence_hashes": [
+        "2035bb3c88e818c0dd0d77635517f938c48c31daf169bde54cd0eeeee4275037",
+        "a399b87bee019503d63e9a4635c4f0bb65b18a1e3f45865643f066811aebbbf4",
+        "6b1d96c3e6f66dbf737a704ed95860b1e9b103305eeead88ac85121c342d6b71"
+      ],
+      "made_for_kids": true,
+      "synthetic_disclosure": "Simulated provenance only; determine real platform fields in Phase 5.",
+      "dry_run": true,
+      "publishable": false
+    }
+  ],
+  "reminders": [
+    {
+      "schema_version": 1,
+      "reminder_id": "reminder-6d458437-44a6-4f9c-bf02-c16d780a3a3e-poem-en",
+      "draft_id": "6d458437-44a6-4f9c-bf02-c16d780a3a3e-poem-en",
+      "suggested_at": "2026-11-01T00:00:00Z",
+      "timezone": "Asia/Kolkata",
+      "delivery_status": "simulated_not_sent",
+      "rationale": "Simulated cold-start creator reminder; no audience optimum or delivery claim."
+    },
+    {
+      "schema_version": 1,
+      "reminder_id": "reminder-6d458437-44a6-4f9c-bf02-c16d780a3a3e-story-en",
+      "draft_id": "6d458437-44a6-4f9c-bf02-c16d780a3a3e-story-en",
+      "suggested_at": "2026-11-01T00:00:00Z",
+      "timezone": "Asia/Kolkata",
+      "delivery_status": "simulated_not_sent",
+      "rationale": "Simulated cold-start creator reminder; no audience optimum or delivery claim."
+    }
+  ]
+}

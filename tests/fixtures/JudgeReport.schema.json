@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "repair",
+            "block",
+            "uncertain"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "verdict",
+        "evidence"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "coverage": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "evidence": {
+      "title": "Evidence",
+      "type": "string"
+    },
+    "quality_scores": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Quality Scores",
+      "type": "object"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleResult"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "simulated": {
+      "default": true,
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "subject_hash": {
+      "title": "Subject Hash",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "repair",
+        "block",
+        "uncertain"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject_hash",
+    "verdict",
+    "rules",
+    "coverage",
+    "evidence",
+    "quality_scores",
+    "confidence"
+  ],
+  "title": "JudgeReport",
+  "type": "object"
+}

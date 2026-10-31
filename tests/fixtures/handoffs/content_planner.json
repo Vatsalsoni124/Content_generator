@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "research": {
+    "schema_version": 1,
+    "topic": {
+      "schema_version": 1,
+      "topic_id": "rain-counting",
+      "title": "Three gentle raindrops",
+      "learning_goal": "Count three drops and notice a garden",
+      "evidence_type": "evergreen",
+      "sources": []
+    },
+    "facts": [
+      "This is an authored mock, not a trend."
+    ],
+    "scope": "global"
+  },
+  "locales": [
+    "en"
+  ],
+  "plans": [
+    {
+      "schema_version": 1,
+      "concept_id": "poem",
+      "variant_id": "poem-en",
+      "locale": "en",
+      "format": "poem",
+      "title": "poem: three gentle raindrops",
+      "learning_goal": "Count three drops and notice a garden",
+      "script": {
+        "schema_version": 1,
+        "narration": [
+          "Can you spot a raindrop?",
+          "One, two, three: drops dance gently.",
+          "Our flower waves goodbye."
+        ],
+        "captions": [
+          "Can you spot a raindrop?",
+          "One, two, three: drops dance gently.",
+          "Our flower waves goodbye."
+        ]
+      },
+      "storyboard": {
+        "schema_version": 1,
+        "scenes": [
+          {
+            "schema_version": 1,
+            "scene_id": "poem-en-0",
+            "variant_id": "poem-en",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "narration": "Can you spot a raindrop?",
+            "caption": "Can you spot a raindrop?",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          {
+            "schema_version": 1,
+            "scene_id": "poem-en-1",
+            "variant_id": "poem-en",
+            "start_ms": 5000,
+            "end_ms": 10000,
+            "narration": "One, two, three: drops dance gently.",
+            "caption": "One, two, three: drops dance gently.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          {
+            "schema_version": 1,
+            "scene_id": "poem-en-2",
+            "variant_id": "poem-en",
+            "start_ms": 10000,
+            "end_ms": 15000,
+            "narration": "Our flower waves goodbye.",
+            "caption": "Our flower waves goodbye.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          }
+        ]
+      },
+      "continuity": {
+        "schema_version": 1,
+        "character_id": "drop_c1",
+        "appearance": "blue oval drop",
+        "setting": "small garden",
+        "visual_style": "soft original cartoon"
+      }
+    },
+    {
+      "schema_version": 1,
+      "concept_id": "story",
+      "variant_id": "story-en",
+      "locale": "en",
+      "format": "story",
+      "title": "story: three gentle raindrops",
+      "learning_goal": "Count three drops and notice a garden",
+      "script": {
+        "schema_version": 1,
+        "narration": [
+          "Where will the little drop land?",
+          "It visits the waiting flower.",
+          "The garden feels fresh. The end."
+        ],
+        "captions": [
+          "Where will the little drop land?",
+          "It visits the waiting flower.",
+          "The garden feels fresh. The end."
+        ]
+      },
+      "storyboard": {
+        "schema_version": 1,
+        "scenes": [
+          {
+            "schema_version": 1,
+            "scene_id": "story-en-0",
+            "variant_id": "story-en",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "narration": "Where will the little drop land?",
+            "caption": "Where will the little drop land?",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          {
+            "schema_version": 1,
+            "scene_id": "story-en-1",
+            "variant_id": "story-en",
+            "start_ms": 5000,
+            "end_ms": 10000,
+            "narration": "It visits the waiting flower.",
+            "caption": "It visits the waiting flower.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          },
+          {
+            "schema_version": 1,
+            "scene_id": "story-en-2",
+            "variant_id": "story-en",
+            "start_ms": 10000,
+            "end_ms": 15000,
+            "narration": "The garden feels fresh. The end.",
+            "caption": "The garden feels fresh. The end.",
+            "action": "A cartoon drop visits a flower.",
+            "camera": "steady medium shot",
+            "entry_state": "calm garden",
+            "exit_state": "calm garden"
+          }
+        ]
+      },
+      "continuity": {
+        "schema_version": 1,
+        "character_id": "drop_c1",
+        "appearance": "blue oval drop",
+        "setting": "small garden",
+        "visual_style": "soft original cartoon"
+      }
+    }
+  ]
+}

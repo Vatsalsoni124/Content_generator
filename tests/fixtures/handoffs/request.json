@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "run_id": "6d458437-44a6-4f9c-bf02-c16d780a3a3e",
+  "created_at": "2026-10-31T00:00:00Z",
+  "dry_run": true,
+  "fixture": "safe",
+  "config_hash": "f02f90381fb77911066b2256b6f7bba254a149b6a81a2f5d2421c7d25a8ff6e3",
+  "implementation_hash": "documentation-fixture-v1"
+}

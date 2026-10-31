@@ -1,0 +1,118 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from content_generator import settings
+from content_generator.models.contracts import RunRequest, Status, digest
+from content_generator.pipeline.runner import Runner
+from content_generator.storage.local import LocalStore, utcnow
+
+
+def parser() -> argparse.ArgumentParser:
+    result = argparse.ArgumentParser(description="Phase 0 offline fixture pipeline; no live APIs.")
+    commands = result.add_subparsers(dest="command", required=True)
+    for name in ("run", "list-runs", "show-run", "retention-plan"):
+        command = commands.add_parser(name)
+        command.add_argument("--data-dir", type=Path)
+        if name in {"run", "retention-plan"}:
+            command.add_argument("--dry-run", action="store_true")
+        if name == "run":
+            command.add_argument("--resume", type=UUID)
+            command.add_argument("--config", type=Path)
+            command.add_argument(
+                "--fixture",
+                choices=(
+                    "safe",
+                    "unsafe",
+                    "repair_once",
+                    "repair_always",
+                    "uncertain",
+                    "quota",
+                    "no_api",
+                ),
+                default=None,
+            )
+        if name == "show-run":
+            command.add_argument("id", type=UUID)
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+    if args.command in {"run", "retention-plan"} and not args.dry_run:
+        print(
+            "Phase 0 supports --dry-run only; live adapters are not implemented.", file=sys.stderr
+        )
+        return 2
+    if args.command == "retention-plan":
+        from content_generator.storage.retention import demo_plan
+
+        print(json.dumps(demo_plan(), indent=2))
+        return 0
+    store = LocalStore(settings.data_directory(args.data_dir))
+    try:
+        if args.command == "list-runs":
+            output: object = [r.model_dump(mode="json") for r in store.list_runs()]
+        elif args.command == "show-run":
+            run = store.get_run(args.id)
+            output = {
+                "run": run.model_dump(mode="json"),
+                "folder": str(store.folder(args.id)),
+                "events": store.events(args.id),
+            }
+        else:
+            channel = settings.load_channel(args.config)
+            code_hash = settings.implementation_hash()
+            if args.resume:
+                previous = store.get_run(args.resume)
+                request = previous.request
+                if args.fixture is not None and args.fixture != request.fixture:
+                    raise ValueError("resume cannot change the frozen fixture")
+                if (
+                    request.config_hash != digest(channel)
+                    or request.implementation_hash != code_hash
+                ):
+                    raise ValueError(
+                        "config/prompts/code changed; create a new run instead of resuming"
+                    )
+                saved_channel = store.folder(request.run_id) / "config.snapshot.json"
+                if (
+                    saved_channel.read_text(encoding="utf-8")
+                    != channel.model_dump_json(indent=2) + "\n"
+                ):
+                    raise ValueError("frozen channel snapshot is missing or changed")
+            else:
+                request = RunRequest.model_validate(
+                    {
+                        "run_id": uuid4(),
+                        "created_at": utcnow(),
+                        "fixture": args.fixture or "safe",
+                        "config_hash": digest(channel),
+                        "implementation_hash": code_hash,
+                    }
+                )
+                store.create_run(request)
+                snapshot = store.folder(request.run_id) / "config.snapshot.json"
+                snapshot.write_text(channel.model_dump_json(indent=2) + "\n", encoding="utf-8")
+            run = Runner(store, request, channel).execute()
+            output = {
+                "run": run.model_dump(mode="json"),
+                "folder": str(store.folder(request.run_id)),
+            }
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+            return 0 if run.status == Status.COMPLETE else 3
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        return 0
+    except Exception as exc:
+        # Exception details are available in a debugger, not potentially secret-bearing CLI logs.
+        print(
+            f"{type(exc).__name__}: operation failed; inspect the run state/config.",
+            file=sys.stderr,
+        )
+        return 2
+    finally:
+        store.close()

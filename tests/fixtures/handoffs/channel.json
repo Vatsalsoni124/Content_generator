@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "age_min": 4,
+  "age_max": 7,
+  "audience_region": "global",
+  "locales": [
+    "en"
+  ],
+  "tone": "warm, calm, curious",
+  "persona": "an adult storyteller inviting safe, voluntary participation",
+  "creator_timezone": "Asia/Kolkata",
+  "money_budget_usd": 0,
+  "max_scene_attempts": 3
+}

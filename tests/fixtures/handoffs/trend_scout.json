@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "schema_version": 1,
+      "topic_id": "rain-counting",
+      "title": "Three gentle raindrops",
+      "learning_goal": "Count three drops and notice a garden",
+      "evidence_type": "evergreen",
+      "sources": []
+    }
+  ],
+  "simulated": true
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "cold_start": true,
+  "draft_ids": [
+    "6d458437-44a6-4f9c-bf02-c16d780a3a3e-poem-en",
+    "6d458437-44a6-4f9c-bf02-c16d780a3a3e-story-en"
+  ],
+  "recommendations": [
+    "Collect permitted published-channel aggregates later."
+  ],
+  "metrics": []
+}
