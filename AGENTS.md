@@ -21,4 +21,3 @@ No child accounts/data, real child faces/voices, cloning, dangerous acts, fright
 ## Definition of done
 
 Docs, prompts, contracts, examples and callers agree; relevant offline tests, formatting, lint and typing pass; no secrets/network side effects; run history/artifacts remain inspectable; limitations are reported honestly. Preserve user edits and use deliverable-group commits. No live deployment/provider activation is implied by an offline test.
-

@@ -44,4 +44,3 @@ Production anti-repetition starts with normalized script hashes, storyboard/lear
 ## Evidence and privacy retention
 
 Keep blocked material private, outside draft exports; expire it only when safe for diagnostics/resume. Retain compact reason codes/hashes, avoid raw secrets in traces and respect provider data-retention terms. Use only authorized own-channel aggregate metrics. No log or VLM score certifies compliance for unseen/heard content.
-

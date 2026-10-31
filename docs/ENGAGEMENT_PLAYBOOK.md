@@ -27,4 +27,3 @@ Each variant has one visible learning/play objective, an honest early hook, one 
 Score hook, age fit, coherence, localization and originality from 0–4: 0 missing/harmful, 1 weak, 2 repair needed, 3 clear/pass, 4 strong with evidence. Every dimension must be >=3 and all safety/rights rules pass. A strong hook never compensates for a failed hard rule. The mock's scores are authored examples, not evidence that its prose was professionally evaluated.
 
 See [planner prompt](../prompts/content_planner/v1.md) and [eval design](TESTING_AND_EVALS.md).
-

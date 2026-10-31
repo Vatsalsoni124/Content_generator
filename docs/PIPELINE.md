@@ -54,4 +54,3 @@ Resume requires unchanged config/source/prompts. Live submit must persist intent
 Success is dry_run_complete, never ready_for_publish. A completed output event means computation finished; its following gate may still block. Run status records the gate outcome. Trace usage is simulated, cost zero, unknown tokens/quota null.
 
 Production ready_for_publish will require actual media QA, rights, disclosures and capacity evidence before final human posting. No timer or analytics recommendation authorizes publication.
-

@@ -41,4 +41,3 @@ Bind provider/model/version, date/evidence, account/region, renewable free quota
 Eligible same-role primary -> verified compatible free fallback -> known-reset wait/provider block. Never silently use paid credits, trial-restricted output, someone else's demo, UI endpoints, unsupported modalities or weaker QA. No eligible video API means no real generation.
 
 Live adapters require deadlines, bounded backoff, submission idempotency or ambiguous-outcome reconciliation, bounded downloads and short-lived URLs. A lost response never justifies blind resubmission. Paid adapters, if added later, remain outside the default zero-dollar path and need a separate budget decision.
-

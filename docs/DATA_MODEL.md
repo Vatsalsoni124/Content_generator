@@ -51,4 +51,3 @@ DB/files are not one transaction; orphan files are harmless and output receipts 
 Neon adapters need migrations plus entitlement snapshots, asynchronous job states, idempotency/reconciliation receipts, fenced leases, capacity reservations, artifact dependency edges and deletion outbox/tombstones. Add codecs, dimensions, timestamps, voice/model/font IDs and full rights/disclosure manifests before permitting a publishable type.
 
 Final Approval binds media, captions, metadata, rights and disclosure digests; edits invalidate it. Compact evidence remains protected while published material references it. Export/publication receipts release appropriate live references. Do not reinterpret fixture types as real media.
-

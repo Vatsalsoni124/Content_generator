@@ -18,4 +18,3 @@ Render Free sleeps after 15 minutes, has ephemeral files and no free worker/cron
 6. Prove restart during submit/poll/render, expired URLs, exhausted quotas, protected full storage and delayed reminder delivery; observe actual zero-cost usage.
 
 Current five-minute fixture leases have no heartbeat and cannot protect long live jobs. Retention-plan is a fixed non-destructive example. A deployable service/container manifest follows verified host/media requirements; a web-server wrapper would not make this scaffold a durable Render worker.
-

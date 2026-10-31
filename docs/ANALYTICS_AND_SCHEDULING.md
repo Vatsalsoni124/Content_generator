@@ -25,4 +25,3 @@ These are conservative project gates, not statistical proof. Compare medians and
 CalendarProvider will upsert by stable reminder ID after OAuth; a durable due queue records attempts, real delivery and retries. ICS is an export, not proof of delivery without a preconfigured subscription/import path. No per-run human intervention is inserted to deliver reminders. Calendar failures retry automatically and remain visible.
 
 Store UTC instant, IANA zone, rationale/confidence/source and actual human publication receipt/time. Actual publication time, not a reminder's suggested time, trains later recommendations. Platform data uses [authorized channel reports](https://developers.google.com/youtube/analytics/channel_reports); calendar behavior follows [quota guidance](https://developers.google.com/workspace/calendar/api/guides/quota). Sources checked 2026-10-31.
-

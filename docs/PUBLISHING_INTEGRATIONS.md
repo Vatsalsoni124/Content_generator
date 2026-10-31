@@ -27,4 +27,3 @@ Until a safe native private/draft handoff is verified, produce a complete export
 Bind the final decision to exact media/captions/thumbnail/metadata/rights/disclosure digests. Any edit invalidates the decision and requires automatic revalidation. Failed safety/rights/disclosure blocks cannot be bypassed at posting. Publishing a Phase 0 mock remains impossible even with an Approval record.
 
 The phased plan is export bundle -> tested YouTube private upload -> separately verified Meta handoff. OAuth grants do not authorize posting publicly. Calendar reminders never mutate platform visibility.
-

@@ -64,4 +64,3 @@ The CLI has no public-publish operation. Final-posting approval will bind exact 
 Secrets stay outside Git. Traces contain allowlisted stage/status/timing/usage fields, not provider payloads or exception messages. Local files are not an encrypted multi-user vault. Future storage needs private buckets, least privilege, short-lived URLs and authenticated adult access.
 
 Unsafe/unknown QA blocks; missing API blocks; quota stores a future retry; protected full storage blocks admission. Production retries known transient conditions automatically. [Deployment](DEPLOYMENT.md) and [retention](decisions/ADR-0012-retention-and-capacity.md) specify future work.
-

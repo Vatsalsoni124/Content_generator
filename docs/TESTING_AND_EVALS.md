@@ -31,4 +31,3 @@ Release gate: zero missed hard-rule failures in the seed set; all safe handoffs 
 Use different generator/judge prompts and preferably separately evaluated models. Same-model repeated judgments are correlated. Frame sampling cannot clear unseen motion or unheard speech; add video/temporal/audio tests and explicit coverage. Version datasets, prompts, model/host/terms, sampled frames, timestamps and reports. Judge outage or unsupported modality blocks readiness.
 
 Phase 1 spikes test actual zero-cost text/video entitlement and rights, provider durations/job recovery/quotas, structured outputs and per-language quality. Phase 2 must test real codecs/FFmpeg/audio/alignment, attack cases, recovery after ambiguous API submission and complete rights evidence. Production cleanup needs concurrent lease/reference/race tests and failure reconciliation. These are not claimed by offline tests.
-
