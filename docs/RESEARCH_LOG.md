@@ -1,6 +1,8 @@
 # Research log
 
-Status: research and proposed decisions, awaiting the owner's stack approval. No application scaffold has been created.
+**Historical baseline, superseded where noted.** The owner subsequently changed the requirements to global reach, cloud-only model APIs, a real orchestrator, managed storage, direct video scenes and automatic prompt/VLM validation, with human action only at publication. The active research/choices are in [RESEARCH_UPDATE.md](RESEARCH_UPDATE.md) and [TECH_STACK.md](TECH_STACK.md). The original candidate survey below is retained as evidence, not as the current implementation plan. In particular its India-only, Ollama, production SQLite, still-animation, manual-recording and intermediate-human-review recommendations are no longer selected.
+
+Status: documentation only; revised stack approval remains pending. No application scaffold or live deployment has been created.
 
 **Every entry below was checked on 2026-10-31 (Asia/Kolkata).** Links are primary sources: vendor documentation, vendor pricing, original repositories/model cards, regulators, or the publisher's own analysis. This is a documentation review, not an authenticated account, entitlement, generation, upload, or performance test. A checked URL is not a guarantee of future availability.
 
