@@ -1,6 +1,6 @@
 # ADR-0006: Direct generated video scenes with automatic validation
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 Context: owner rejects still-image video synthesis and manual generation/import. Direct video is now required, not optional Phase 7. Human action is only at posting.
 

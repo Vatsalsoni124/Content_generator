@@ -71,12 +71,15 @@ Global does not imply collecting global children's data. Keep creator-only authe
 
 | ID | Required evidence |
 | --- | --- |
-| C01 | Actual free-host entitlement/capacity, CPU/ARM dependency builds, ffmpeg memory/runtime, service restart and timer recovery; no accidental paid resources. |
-| C02 | Neon project: current DB/blob/egress quotas, supported region, private signed URLs, psycopg/checkpointer/pool compatibility, migration permissions and restore/export. |
-| C03 | Pinned free text/VLM model/host licences, production eligibility, modalities, structured output, Hindi/English eval and exact account quotas. |
-| C04 | Owned ZeroGPU video API or another eligible free API: entitlement, authenticated programmatic generation, output licence/watermark, real 5/10/etc duration options, job retrieval, quota and valid sample clip. This is a blocking dependency for real generation. |
+| C01 | Owned ZeroGPU video API or another eligible free API: entitlement, authenticated programmatic generation, output licence/watermark, actual duration options, job retrieval, quota and valid sample clip. Blocking for real generation. |
+| C02 | Pinned free text/VLM model/host licences, production eligibility, modalities, structured output, Hindi/English eval and exact account quotas. |
+| C03 | Actual Oracle entitlement/capacity and Neon DB/blob/egress/region/private-object quotas; CPU/ARM builds, migrations/checkpointer compatibility, restart/timer recovery and restore/export; no paid resources. |
+| C04 | Licensed English/Hindi voices, alignment, fonts and optional music; pronunciation, CPU resource and playable assembly checks. |
 | C05 | Independent prompt/output judge suite: unsafe prompt injection, unsafe transient motion, audio mismatch, captions, continuity, retry exhaustion and judge false negatives. |
 | C06 | Retention dry-run: referenced/pinned/unpublished media survive; concurrent export/GC safe; retry failed deletes; capacity recovered/reconciled; no unsafe graph-table pruning. |
-| C07 | One unattended scheduled mock run through restart/quota wait to ready-for-publish with no intermediate human input; verified notification/calendar delivery path before claiming timely reminders. |
+| C07 | Current platform OAuth/account quotas, audit restrictions, explicit-private/native handoff, disclosure mapping and final-posting behavior. |
+| C08 | Licensed regional calendars and lawful trend sources plus enough authorized aggregate cohorts, without inferring country from language. |
+
+IDs align with [ROADMAP.md](ROADMAP.md). Unattended scheduled restart/quota recovery and verified reminder delivery remain C03/Phase 4 prerequisites; the foreground offline CLI does not prove them.
 
 Earlier local-Ollama and still-motion spikes are superseded. Platform publishing/auth/disclosure uncertainties from the original survey remain unresolved; they cannot be fixed by the new VLM judge.

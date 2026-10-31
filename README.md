@@ -1,0 +1,57 @@
+# content_generator
+
+An adult-operated system for original animated poems and stories for ages 4–7 worldwide, initially in English and Hindi. The revised stack was approved on **2026-10-31**: Python 3.12, LangGraph, free cloud model APIs, Neon and direct video generation. Human involvement occurs only at final posting.
+
+**Status: Phase 0, offline scaffold.** All providers return authored fixtures. Runs produce JSON artifacts, four simulated drafts and simulated reminders. They do not generate playable media, call APIs, notify anyone, deploy infrastructure or publish. A renewable, commercially eligible free video API remains **UNVERIFIED** and blocks real generation.
+
+## How it works in plain words
+
+The system chooses a topic, plans a poem and story in each language, and turns their scenes into video prompts. Automatic checks inspect prompts, scenes and the assembled film. Scenes needing repair loop back through the compiler within a fixed attempt limit; accepted scenes are reused. Finally it packages drafts and reminders for the adult's final posting action.
+
+Today labelled examples exercise that workflow without credentials or a GPU. Twelve example scenes represent four variants. Their 5-second durations are fixture capabilities, not a claim about Meta AI.
+
+## Quickstart
+
+Install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
+
+```sh
+uv sync --locked
+uv run content-generator run --dry-run --data-dir .local/demo
+uv run content-generator list-runs --data-dir .local/demo
+uv run content-generator show-run RUN_ID --data-dir .local/demo
+uv run content-generator run --dry-run --resume RUN_ID --data-dir .local/demo
+```
+
+Replace RUN_ID with the printed UUID. Dependencies need network access during installation; the pipeline is offline. Python is pinned in .python-version. On this workstation uv was installed at `.tools/uv/bin/uv.exe` (ignored by Git).
+
+Exit codes: **0** complete/read success, **2** invalid input or execution failure, **3** blocked or waiting. Completed runs return their saved status on resume; failed runs use persisted checkpoints. Source, prompts and config are frozen per run; changes require a new run. A hard crash can retain the five-minute fixture lease until expiry.
+
+## Failure examples and verification
+
+```sh
+uv run content-generator run --dry-run --fixture unsafe --data-dir .local/demo
+uv run content-generator run --dry-run --fixture repair_once --data-dir .local/demo
+uv run content-generator run --dry-run --fixture no_api --data-dir .local/demo
+uv run content-generator retention-plan --dry-run
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+```
+
+Other fixtures: safe, repair_always, uncertain, quota. Unsafe prompts block before video generation. One repair preserves eleven accepted scenes. Missing API, uncertainty or exhausted repairs produce no drafts. Quota records a retry time; Phase 0 has no wakeup daemon. Retention-plan evaluates fixed examples without scanning or deleting storage. `make check` runs equivalent checks where Make is installed. Tests deny networking. GitHub Actions defines Windows/Linux checks; hosted execution is not claimed by local testing.
+
+## Artifacts and settings
+
+`--data-dir` overrides CG_DATA_DIR; otherwise data lives in the user's local application-data directory. Use an explicit workspace path for development. Each `runs/<UUID>/` contains request/config snapshots, state, stage JSON, scene receipts, fixture media JSON, draft manifests and an operational trace. SQLite ledgers/checkpoints sit beside runs/. Mock JSON cannot be uploaded as video.
+
+[Channel TOML](config/channels/default.toml) sets languages, global audience, tone, timezone and maximum three scene attempts. [Canonical prompts](prompts/policy/v1.md) are versioned. [.env.example](.env.example) documents future keys; Phase 0 ignores provider credentials. Keep .env out of Git.
+
+## Read next
+
+- [Approved stack](docs/TECH_STACK.md), [architecture](docs/ARCHITECTURE.md), [pipeline](docs/PIPELINE.md), [data model](docs/DATA_MODEL.md).
+- [Providers](docs/PROVIDERS.md), [scene generation](docs/SCENE_GENERATION_AND_VALIDATION.md), [safety](docs/SAFETY_AND_COMPLIANCE.md), [agent specs](agents/scene_prompt_compiler/AGENT.md).
+- [Testing](docs/TESTING_AND_EVALS.md), [roadmap](docs/ROADMAP.md), [acceptance report](docs/PHASE_0_REPORT.md).
+- [Current research](docs/RESEARCH_UPDATE.md) supersedes the historical choices in [the original survey](docs/RESEARCH_LOG.md).
+
+Production cloud adapters, actual media judges, FFmpeg assembly, automatic cleanup/reminders and platform integrations belong to later phases. Local SQLite/files are test adapters. There is no Ollama, manual scene-upload step, paid default or still-image substitute.

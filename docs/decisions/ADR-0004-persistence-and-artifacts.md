@@ -1,6 +1,6 @@
 # ADR-0004: Neon Postgres and private object storage
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 Context: free cloud execution makes local SQLite and worker disk unsuitable as production authority. Database records and large video objects need different storage and cleanup policies.
 
@@ -16,7 +16,7 @@ Upload temporary object → verify stored bytes/hash → commit manifest/domain 
 
 Use TLS, a dedicated application role, least-privilege storage credentials, tiny connection pools, deployment-time migrations and startup compatibility checks. Browser gets neither DB connection strings nor storage/service secrets. Check Neon pooler versus direct connection/checkpointer behavior before activation; do not implement a custom checkpointer without a demonstrated need. Backups/export must cover both DB and objects; a short free restore window is not an archival strategy.
 
-Offline scaffold uses temporary SQLite/checkpoint and filesystem fixture adapters for deterministic mocks only; deployed mode refuses them as production backends. Postgres-specific migrations/recovery are checked against disposable Postgres in CI and a test Neon project before live use.
+Offline scaffold uses SQLite/checkpoint and filesystem fixture adapters for deterministic mocks only; no deployed mode exists yet. Postgres-specific migrations/recovery must be checked against disposable Postgres in CI and a test Neon project before live use. Those tests/adapters are not implemented in Phase 0.
 
 ## Alternatives and trade-offs
 

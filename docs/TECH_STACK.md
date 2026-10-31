@@ -1,6 +1,6 @@
-# Revised tech stack — approval checkpoint
+# Approved tech stack
 
-Revision 2 · 2026-10-31 · **Proposed; owner approval pending.** This replaces the local-first proposal. Evidence: [research update](RESEARCH_UPDATE.md); [historical candidate survey](RESEARCH_LOG.md). No scaffold, model calls, resources or deployments have been created.
+Revision 2 · 2026-10-31 · **Accepted.** Owner: “ok stack approved”, before scaffolding. This replaces the local-first proposal. Evidence: [research update](RESEARCH_UPDATE.md); [historical survey](RESEARCH_LOG.md). Phase 0 implements offline mocks/local test adapters; production cloud services and live media generation are not implemented or deployed.
 
 ## Confirmed requirements
 
@@ -61,10 +61,10 @@ Automated QA yields `ready_for_publish`, never a human approval/public post. App
 
 Before claiming production readiness: verify eligible free host capacity; verify direct-video API entitlement/output rights and a real sample; reserve text/VLM/video/storage/egress/DB budgets including retries; pass temporal/audio/unsafe-output and cleanup/restart tests. Both languages may take multiple quota windows. A VLM cannot certify perfect child safety.
 
-After stack approval, Phase 0 creates the requested docs, nine agent specs/prompts, minimal LangGraph mock pipeline, typed scene/job/judge contracts, mock providers, persistent offline test adapters, CLI history/resume, CI and deployment/retention specifications. SQLite/files are test adapters only. Mock media is labelled simulated and upload-ineligible. No live host provisioning or API activation is claimed by an offline test.
+Phase 0 supplies docs, nine agent specs/prompts, a minimal LangGraph mock pipeline, typed scene/job/judge contracts, mock providers, persistent offline test adapters, CLI history/resume, CI and deployment/retention specifications. SQLite/files are test adapters only. Mock media is labelled simulated and upload-ineligible. The production flow/statuses above are design targets; actual Phase 0 success is dry_run_complete. No live host provisioning or API activation is claimed by an offline test.
 
 Roadmap revision: Phase 1 includes API capability/terms/quota and metaprompt/text evals; Phase 2 requires direct-video scenes, automatic prompt/output judges and actual assembly before real draft eligibility. QA cannot wait until Phase 3. Phase 3 adds final-posting UX/expanded evals; subsequent phases retain reminders, safe platform integration and analytics. AI video is required now, not optional Phase 7.
 
 ## Approval record
 
-Owner confirmed the revised requirements, API-only generation and human intervention only at posting. **Revised stack-table approval remains pending under the original Phase 0 checkpoint.** The prior local/still-motion proposal is superseded.
+Owner confirmed revised requirements, API-only generation and human intervention only at posting, then approved with “ok stack approved” on 2026-10-31. The checkpoint is satisfied. The prior local/still-motion proposal is superseded. This approval does not establish live provider eligibility or authorize paid resources.

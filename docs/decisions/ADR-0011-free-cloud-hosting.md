@@ -1,6 +1,6 @@
 # ADR-0011: Free cloud worker hosting and deployment boundaries
 
-2026-10-31 · **Proposed — approval pending**
+2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 ## Recommendation
 

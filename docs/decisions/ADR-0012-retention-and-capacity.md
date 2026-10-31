@@ -1,6 +1,6 @@
 # ADR-0012: Automatic retention before free capacity is exhausted
 
-2026-10-31 · **Proposed — approval pending**
+2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 Context: media, graph histories and repeated judging can exhaust free DB/blob/disk/egress quotas. Cleanup must be automatic, but age alone cannot prove an artifact is unnecessary.
 

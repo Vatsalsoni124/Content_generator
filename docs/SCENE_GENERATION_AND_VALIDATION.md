@@ -1,6 +1,6 @@
 # Scene meta-prompts and automatic validation design
 
-2026-10-31 · **Proposed, awaiting stack approval.** This is a reviewable specification/templates, not a live provider integration. Actual prompt files, models and graph nodes follow after approval. Human involvement is only at final posting.
+2026-10-31 · **Accepted design.** The owner approved the stack before scaffolding. Canonical Phase 0 prompts live in prompts/*/v1.md; models/graph are implemented with offline mocks only. This document includes expanded production requirements and illustrative templates, not a live provider integration. Human involvement is only at final posting.
 
 ## Scene timing and continuity
 
@@ -12,7 +12,7 @@ Example fixture only: for a provider declaring [5, 10] seconds, a 45-second stor
 
 ## Contract sketch
 
-Pydantic-style field names below are **internal contracts**, not claimed vendor request fields. Full validators live in the scaffold later.
+Pydantic-style fields below sketch the **future production extension**, not current model names or vendor request fields. Current exact contracts are in [DATA_MODEL.md](DATA_MODEL.md) and src/content_generator/models/contracts.py: SceneSpec uses start_ms/end_ms/narration/caption, ScenePrompt holds semantic_prompt/generation_duration_ms/revision/template_hash, GenerationJob is a retrieved mock receipt, and JudgeReport uses subject_hash/rules/coverage/quality_scores/confidence. Add the extended fields with versioned migrations before live use.
 
 ```text
 SceneSpec:

@@ -1,6 +1,6 @@
 # ADR-0008: Cloud provider registry, versioned meta-prompts and global config
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 ## Recommendation
 

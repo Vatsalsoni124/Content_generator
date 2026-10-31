@@ -1,10 +1,10 @@
 # ADR-0009: Automatic prompt, scene and final-output validation
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 ## Recommendation
 
-Deterministic tests use pytest, Pydantic schema/golden fixtures, Ruff and mypy. Default CI/dry-run uses fixed mock text/video/judge/storage providers, no API calls or GPU. Checkpoint/restart behavior must be exercised through LangGraph, not a parallel fake runner. Temporary SQLite/files are offline test adapters; disposable Postgres checks production SQL/checkpointer contracts. Actual provider tests are opt-in with zero-price entitlement/quota reservations.
+Deterministic tests use pytest, Pydantic schema/golden fixtures, Ruff and mypy. Default CI/dry-run uses fixed mock text/video/judge/storage providers, no API calls or GPU. Checkpoint/restart behavior is exercised through LangGraph, not a parallel fake runner. SQLite/files are offline test adapters; future disposable Postgres tests must check production SQL/checkpointer contracts. Actual provider tests are opt-in with zero-price entitlement/quota reservations. Phase 0 proves fixture gate plumbing only; live media, calibration, concurrent deletion and asynchronous API recovery checks below remain future acceptance work.
 
 Three automatic gates precede ready_for_publish:
 

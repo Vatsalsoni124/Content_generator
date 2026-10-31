@@ -1,6 +1,6 @@
 # ADR-0002: LangGraph orchestration and bounded scene subgraphs
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 Context: owner requires a proper orchestrator, direct-video APIs, prompt/VLM validation and targeted regeneration. This replaces the plain-state-machine recommendation.
 

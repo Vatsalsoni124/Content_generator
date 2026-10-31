@@ -1,6 +1,6 @@
 # ADR-0010: Global cohort analytics and automatic reminders
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 ## Recommendation
 

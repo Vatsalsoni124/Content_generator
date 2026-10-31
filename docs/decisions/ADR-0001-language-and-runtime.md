@@ -1,10 +1,10 @@
 # ADR-0001: Python runtime and cloud-ready packaging
 
-Revision 2 · 2026-10-31 · **Proposed — approval pending**
+Revision 2 · 2026-10-31 · **Accepted — owner approved 2026-10-31**
 
 ## Recommendation
 
-Keep CPython 3.12, Pydantic v2 and `src/content_generator`. Use uv/pyproject/lockfile, Ruff, mypy and pytest. Production adds LangGraph, its supported Postgres checkpointer, psycopg, typed HTTP providers and an S3-compatible client. Pin compatible actual versions after approval. No Ollama or local LLM/model-server dependency.
+Keep CPython 3.12, Pydantic v2 and `src/content_generator`. Use uv/pyproject/lockfile, Ruff, mypy and pytest. Phase 0 installs LangGraph with SQLite test checkpoints; production adds its supported Postgres checkpointer, psycopg, typed HTTP providers and an S3-compatible client. uv.lock records tested versions (LangGraph 1.2.19, Pydantic 2.14.2). No Ollama or local LLM/model-server dependency.
 
 Package the CPU worker as a Linux container/service with FFmpeg/ffprobe/libass and fonts when assembly is implemented. Video generation is a separate verified API; no worker GPU assumed. Local Windows/macOS/Linux development runs offline mocks; managed Postgres/blob storage is the production default. Keep argparse CLI and direct uv commands for PowerShell users without make. CI may use disposable Postgres; ordinary offline dry-run needs no cloud key or Docker.
 
