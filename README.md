@@ -1,8 +1,16 @@
-# content_generator
+# Content Generator
+
+[![Checks and deployment](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/ci.yml/badge.svg)](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/ci.yml)
 
 An adult-operated system for original animated poems and stories for ages 4–7 worldwide, initially in English and Hindi. The revised stack was approved on **2026-10-31**: Python 3.12, LangGraph, free cloud model APIs, Neon and direct video generation. Human involvement occurs only at final posting.
 
-**Status: Phase 0, offline scaffold.** All providers return authored fixtures. Runs produce JSON artifacts, four simulated drafts and simulated reminders. They do not generate playable media, call APIs, notify anyone, deploy infrastructure or publish. A renewable, commercially eligible free video API remains **UNVERIFIED** and blocks real generation.
+**Preview release.** The pipeline uses authored examples to produce JSON records, four simulated drafts and simulated reminders. A separate FFmpeg command assembles private MP4 previews. Production generation remains blocked pending provider rights, reliable quota, durable storage and automated media validation.
+
+## Run on GitHub
+
+Repository maintainers can open [Run preview](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml), select **Run workflow** on `main` and choose a scenario. Use `safe` for a complete run, `repair_once` for targeted recovery or `unsafe` to check the safety block. After the workflow finishes, download the `preview-<number>` artifact for the saved history and stage outputs.
+
+The hosted job accepts fixture names only. Logs and scenario artifacts are public. Keep real videos and credentials outside the repository. See the [deployment runbook](docs/DEPLOYMENT.md) for the release checks and local playback options.
 
 ## How it works in plain words
 
@@ -61,7 +69,7 @@ uv run mypy
 uv run pytest
 ```
 
-Other fixtures: safe, repair_always, uncertain, quota. Unsafe prompts block before video generation. One repair preserves eleven accepted scenes. Missing API, uncertainty or exhausted repairs produce no drafts. Quota records a retry time; Phase 0 has no wakeup daemon. Retention-plan evaluates fixed examples without scanning or deleting storage. `make check` runs equivalent checks where Make is installed. Tests deny networking. GitHub Actions defines Windows/Linux checks; hosted execution is not claimed by local testing.
+Other fixtures include safe, repair_always, uncertain and quota. Unsafe prompts block before video generation. One repair preserves eleven accepted scenes. Missing API, uncertainty or exhausted repairs produce no drafts. Quota records a retry time. Retention-plan evaluates fixed examples without scanning or deleting storage. `make check` runs equivalent checks where Make is installed. Tests deny networking. GitHub Actions checks Windows, Linux and the installed container before releasing from main.
 
 ## Artifacts and settings
 

@@ -1,6 +1,14 @@
 # Deployment runbook
 
-**Nothing has been deployed.** Phase 0 supports a private, one-shot preview image and the offline CLI. No account/resource has been created. The image offers fixture runs and private video checks on a Linux CPU host. The production worker remains blocked by the launch gates below.
+The hosted preview runs a one-shot CLI job on GitHub Actions. The production worker remains blocked by the launch gates below.
+
+## Hosted preview
+
+Pushes to `main` run the Windows and Linux checks, build the Docker image and test the installed CLI against synthetic MP4s. The deploy job pushes the tested image to `ghcr.io/vatsalsoni124/content_generator` with the full Git commit ID as its tag. Inspect the [checks](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/ci.yml) and wait for the deployment of that commit before dispatching it.
+
+The [Run preview workflow](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml) pulls that tag, runs the selected fixture with networking disabled and checks the saved status using a second container. Safe and repaired runs must complete. Unsafe, uncertain, unavailable and quota scenarios must return their corresponding block or wait state. An unexpected status fails the job. Each dispatch starts a new run. Download the public fixture records within seven days. Each runner discards its scratch database after the job.
+
+If a deployment fails, inspect the failed step and rerun it for a transient error. A dispatch for a missing image fails at pull time. For a code regression, revert the faulty change through Git and let the checks deploy the corrected commit. Private media stays on the operator's machine.
 
 ## Private preview release
 

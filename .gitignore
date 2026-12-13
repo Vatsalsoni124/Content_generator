@@ -17,3 +17,9 @@ build/
 htmlcov/
 *.sqlite3
 *.sqlite3-*
+*.mp4
+*.mov
+*.webm
+*.wav
+*.pem
+*.key

@@ -11,6 +11,7 @@ COPY config/ config/
 RUN uv sync --locked --no-dev --no-editable --python /usr/local/bin/python
 
 FROM python:3.12-slim-bookworm
+LABEL org.opencontainers.image.source="https://github.com/Vatsalsoni124/Content_generator"
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/* \

@@ -22,6 +22,8 @@ Render can host a lightweight final-posting control-plane preview later; that is
 
 ## Planned deployment acceptance
 
+The preview release uses GitHub Actions for on-demand fixture runs and GitHub Container Registry for commit-tagged builds. Release checks run the media tools against generated test patterns. Only synthetic fixture records are exposed through the public workflow. The production VM, private objects and durable jobs retain the acceptance criteria below.
+
 Verify account quotas/capacity; restrict provisioning limits; expose only authenticated adult-control/callback routes; keep model/DB/storage secrets server-side; use TLS and scoped credentials. Test clean restart after provider submission, due timer/quota recovery, bounded CPU/RAM/disk usage, ffmpeg build/fonts and private media access. Startup should reconcile jobs/cleanup automatically, not need the owner to resume each run.
 
 An account outage or reclaimed VM can stop progress; persisted jobs survive and resume on a restored/reprovisioned eligible worker. Automatic recovery of application state is not a promise that the cloud will allocate replacement hardware. No host has been provisioned. Phase 0 documents/package-checks deployment; real resource creation follows the deployment step with configured accounts, not this architecture review.
