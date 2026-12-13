@@ -26,6 +26,16 @@ Replace RUN_ID with the printed UUID. Dependencies need network access during in
 
 Exit codes: **0** complete/read success, **2** invalid input or execution failure, **3** blocked or waiting. Completed runs return their saved status on resume; failed runs use persisted checkpoints. Source, prompts and config are frozen per run; changes require a new run. A hard crash can retain the five-minute fixture lease until expiry.
 
+## Private Krea sample check
+
+With `ffmpeg` and `ffprobe` on PATH, run the technical check against a private sample already retrieved from Krea MCP:
+
+```sh
+uv run content-generator check-video-sample .local/mcp-video-feasibility/krea-ltx-rabbit.mp4 --data-dir .local/mcp-video-feasibility
+```
+
+This offline check accepts one silent, roughly five-second H.264 MP4 up to 20 MiB. It snapshots the input, decodes both copies, and normalizes to a square-pixel 896×504 canvas without cropping. It records frame counts, duration and file hashes in `video-samples/<UUID>/report.json` under the data directory. Use the normalized clip for private playback tests. It is permanently unpublishable, and technical success does not establish visual quality or safety. The sample directory is separate from fixture runs and draft storage. See the [Krea feasibility results](docs/RESEARCH_UPDATE.md#mcp-video-feasibility-2026-11-26).
+
 ## Longer private previews
 
 With FFmpeg and ffprobe on PATH, run the offline editor on the existing Krea clip:

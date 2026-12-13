@@ -18,7 +18,7 @@ Storage/hosting work is a prerequisite for live cloud jobs, not postponed until 
 
 | ID | Exact question / evidence required |
 | --- | --- |
-| C01 | Can an owned eligible ZeroGPU Space expose a licensed Wan checkpoint via a documented zero-cost production API? Record account eligibility, terms, duration/FPS/audio/watermarks, one actual API job, recovery and daily capacity. If not, keep blocked_provider_unavailable. |
+| C01 | Can the account run a documented T2V API with no out-of-pocket charge? Check owned HF ZeroGPU only if the account UI enables it; otherwise test self-hosted CogVideoX-2B on Modal Starter/T4. Confirm payment/account eligibility, $30 monthly credit, $30 workspace usage cap plus $0 net spend limit, model license and English-only 6s 480x720/8fps support, API auth, one valid clip, measured cost/latency, and recovery. Compare LTX-2.5 only if CogVideoX quality fails and its 32GB+ GPU/custom license are acceptable. Keep `blocked_provider_unavailable` until it passes. Alibaba is excluded by the owner. |
 | C02 | Which exact OpenRouter free writer/prompt-judge/media-judge models pass language/modality/production/zero-price checks? Record model+host terms, quotas, real structured responses and rubric results. No arbitrary free-model routing. |
 | C03 | Can the owner actually allocate eligible Oracle resources and Neon region/buckets within free limits? Verify restarts, credentials, object API subset and quotas. |
 | C04 | Which cleared English/Hindi voices, alignment engine, fonts and optional music fit CPU/rights limits? Record licences, pronunciation/alignment/assembly results. |
@@ -31,6 +31,6 @@ Storage/hosting work is a prerequisite for live cloud jobs, not postponed until 
 
 The private preview release has an offline editor and Linux image recipe. The [animation evaluation](ANIMATION_EVALUATION.md) defines a 30-second native-motion test for an eligible video provider. Use the [deployment runbook](DEPLOYMENT.md) for the private preview and production launch gates.
 
-Start Phase 1 with **C01**, a bounded provider feasibility spike: check the owner's HF eligibility without creating paid resources; inspect the exact owned Space/model licence/API; then, only with configured eligible credentials, submit and retrieve one real scene through the documented API, recording zero-cost entitlement and output/recovery evidence. Do not build a production adapter around an unverified endpoint.
+Use the [Krea MCP sample](RESEARCH_UPDATE.md#mcp-video-feasibility-2026-11-26) for private technical checks and playback. Keep its sample report separate from fixture runs and draft records. For production **C01**, owned HF ZeroGPU depends on account eligibility; the account screen showed Gradio/Docker locked. The remaining candidate is CogVideoX-2B behind our own Modal Starter/T4 HTTP endpoint. GPU use requires a valid payment method. Verify both workspace and net spend limits, model rights, cost, timing, unattended authentication and recoverable jobs before production use. Alibaba is excluded by the owner.
 
 In parallel development (no runtime human creative step), prepare C02 structured text/scene-prompt evals using public/synthetic fixtures. If C01 fails, Phase 1 can still deliver text plans but the production direct-video path stays blocked. Do not claim end-to-end generation or invent a manual/still workaround.

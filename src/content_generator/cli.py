@@ -16,6 +16,9 @@ from content_generator.storage.local import LocalStore, utcnow
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description="Phase 0 offline fixture pipeline; no live APIs.")
     commands = result.add_subparsers(dest="command", required=True)
+    sample = commands.add_parser("check-video-sample", help="check a private five-second MP4")
+    sample.add_argument("source", type=Path)
+    sample.add_argument("--data-dir", type=Path)
     preview = commands.add_parser("preview-video", help="edit private MP4 shots for playback")
     preview.add_argument("sources", nargs="+", type=Path, metavar="MP4", help="one to four shots")
     preview.add_argument("--speed", type=float, default=1.0, help="playback speed from 0.5 to 1.0")
@@ -71,6 +74,19 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
+        return 0
+    if args.command == "check-video-sample":
+        from content_generator.pipeline.video_sample import check_sample
+
+        try:
+            folder = check_sample(args.source, settings.data_directory(args.data_dir))
+        except FileNotFoundError:
+            print("Video sample check needs ffmpeg and ffprobe on PATH.", file=sys.stderr)
+            return 2
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"{type(exc).__name__}: video sample check failed.", file=sys.stderr)
+            return 2
+        print(json.dumps({"report": str(folder / "report.json"), "publishable": False}, indent=2))
         return 0
     if args.command in {"run", "retention-plan"} and not args.dry_run:
         print(
