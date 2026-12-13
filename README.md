@@ -12,6 +12,10 @@ Repository maintainers can open [Run preview](https://github.com/Vatsalsoni124/C
 
 The hosted job accepts fixture names only. Logs and scenario artifacts are public. Keep real videos and credentials outside the repository. See the [deployment runbook](docs/DEPLOYMENT.md) for the release checks and local playback options.
 
+## Website design preview
+
+Open [website/index.html](website/index.html) in a browser to compare Studio, Screening Room, Storybook, and Control Room. The static prototype includes an interactive sample storyboard, English and Hindi captions, and a link to the hosted workflow. It runs directly from the local files.
+
 ## How it works in plain words
 
 The system chooses a topic, plans a poem and story in each language, and turns their scenes into video prompts. Automatic checks inspect prompts, scenes and the assembled film. Scenes needing repair loop back through the compiler within a fixed attempt limit; accepted scenes are reused. Finally it packages drafts and reminders for the adult's final posting action.
