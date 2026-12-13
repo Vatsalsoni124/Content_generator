@@ -16,6 +16,8 @@ The hosted job accepts fixture names only. Logs and scenario artifacts are publi
 
 Open [website/index.html](website/index.html) in a browser to compare Studio, Screening Room, Storybook, and Control Room. The static prototype includes an interactive sample storyboard, English and Hindi captions, and a link to the hosted workflow. It runs directly from the local files.
 
+Open [website/studio.html](website/studio.html) for the standalone Studio prototype. Try the draft form and download the resulting JSON, or explore the interactive sample storyboard.
+
 ## How it works in plain words
 
 The system chooses a topic, plans a poem and story in each language, and turns their scenes into video prompts. Automatic checks inspect prompts, scenes and the assembled film. Scenes needing repair loop back through the compiler within a fixed attempt limit; accepted scenes are reused. Finally it packages drafts and reminders for the adult's final posting action.

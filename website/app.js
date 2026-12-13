@@ -74,6 +74,6 @@ function selectDesign(design) {
   history.replaceState(null, "", url);
 }
 designButtons.forEach(button => button.addEventListener("click", () => selectDesign(button.dataset.designChoice)));
-selectDesign(new URLSearchParams(location.search).get("design") || "studio");
+if (designButtons.length) selectDesign(new URLSearchParams(location.search).get("design") || "studio");
 selectScene(0);
 setMotion(false);

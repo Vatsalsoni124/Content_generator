@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-type="software" data-design="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Content Generator Studio prototype. Plan an animated short and review an interactive sample storyboard.">
+  <title>Studio — Content Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="app.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body class="studio-page">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <div class="site">
+    <header class="header">
+      <a class="brand" href="#workspace"><span class="brand-icon" aria-hidden="true">✳</span> Content Generator</a>
+      <nav aria-label="Studio">
+        <a href="#workspace">Draft</a>
+        <a href="#storyboard">Storyboard</a>
+        <a href="#checks">Review</a>
+      </nav>
+      <a class="repo" href="index.html">Compare designs ↗</a>
+    </header>
+    <main id="workspace">
+      <div class="studio-grid" data-enter>
+        <section class="draft" aria-labelledby="title">
+          <p class="context">Studio · Draft workspace</p>
+          <h1 id="title">From first idea<br>to final frame.</h1>
+          <p>Give your animated short a title, a story idea, and a language.</p>
+          <form id="draft-form">
+            <label for="draft-title">Project title</label>
+            <input id="draft-title" name="title" required maxlength="80" placeholder="The Lantern Garden">
+            <label for="draft-idea">Story idea</label>
+            <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A small turtle follows a trail of light and finds a friend."></textarea>
+            <label for="draft-language">Language</label>
+            <select id="draft-language" name="language">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="en-hi">English and Hindi</option>
+            </select>
+            <div class="actions">
+              <button class="button primary" type="submit">Save draft</button>
+              <button class="button secondary" type="button" id="load-example">Load example</button>
+            </div>
+          </form>
+          <p id="draft-status" class="draft-status" role="status"></p>
+          <section id="saved-draft" class="saved-draft" aria-labelledby="saved-title" hidden>
+            <h2 id="saved-title"></h2>
+            <p id="saved-idea"></p>
+            <button class="button secondary" type="button" id="download-draft">Download draft JSON</button>
+          </section>
+        </section>
+        <section class="project" id="storyboard" aria-labelledby="story-title">
+          <div class="section-head">
+            <div><p class="context">Sample storyboard</p><h2 id="story-title">A Song in the Reef</h2></div>
+            <div class="languages" role="group" aria-label="Caption language">
+              <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+              <button type="button" data-lang="hi" aria-label="Hindi" aria-pressed="false">HI</button>
+            </div>
+          </div>
+          <figure class="stage" id="stage" data-scene="0" data-playing="false">
+            <div class="art" role="img" aria-label="An amber fish swims through an underwater garden"></div>
+            <div class="water" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stage-top"><span>Scene preview</span><span id="stage-count">01 / 04</span></div>
+            <figcaption class="stage-bottom">
+              <div><span id="stage-time">00:00 – 00:06</span><strong id="stage-title">The reef wakes</strong></div>
+              <button id="motion" type="button" aria-pressed="false">Play motion</button>
+            </figcaption>
+          </figure>
+          <ol class="scenes" aria-label="Scenes"></ol>
+          <p id="caption" class="caption" aria-live="polite"></p>
+        </section>
+        <section class="review" id="checks" aria-labelledby="checks-title">
+          <div><p class="context">Review</p><h2 id="checks-title">Safety and quality checks</h2>
+            <p>Try a simulated complete run or see how the pipeline blocks an unsafe draft.</p>
+          </div>
+          <a class="button secondary" href="https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml">Open hosted preview ↗</a>
+        </section>
+      </div>
+    </main>
+    <footer><span>Content Generator</span><span>Studio prototype · saves drafts in this tab</span></footer>
+  </div>
+</body>
+</html>

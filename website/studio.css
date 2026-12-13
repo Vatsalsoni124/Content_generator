@@ -1,0 +1,23 @@
+.studio-page { --bg: #f7f6ef; --line: #d3dcd1; --panel: #fffefa; }
+.studio-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 28px clamp(24px, 5vw, 75px); padding-block: clamp(30px, 5vw, 68px); align-items: start; }
+.studio-page h1 { font-size: clamp(2.4rem, 4.8vw, 5.1rem); }
+.draft form { display: grid; gap: 6px; margin-top: 24px; max-width: 490px; }
+.draft label { font-size: .82rem; font-weight: 700; margin-top: 7px; }
+.draft input, .draft textarea, .draft select { width: 100%; min-height: 44px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; padding: 9px 11px; font: inherit; }
+.draft textarea { resize: vertical; }
+.draft .actions { margin-top: 10px; }
+.draft-status { font-size: .88rem; margin-top: 8px; }
+.saved-draft { padding: 14px 0 0; border-top: 1px solid var(--line); margin-top: 12px; overflow-wrap: anywhere; }
+.saved-draft h2 { font-size: 1.45rem; }
+.saved-draft p { margin: 5px 0 10px; }
+.project { padding: clamp(12px, 2vw, 23px); min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.project .stage { margin-top: 16px; }
+.project .caption { min-height: 1.5em; }
+.review { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 21px; }
+.review p:last-child { margin-top: 6px; }
+@media (max-width: 820px) {
+  .studio-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 530px) {
+  .review { flex-direction: column; align-items: flex-start; }
+}
