@@ -25,8 +25,8 @@ draftForm.addEventListener("submit", event => {
 });
 
 document.querySelector("#load-example").addEventListener("click", () => {
-  draftForm.elements.title.value = "A Song in the Reef";
-  draftForm.elements.idea.value = "A little fish follows a song through the reef and helps a young whale find its mother.";
+  draftForm.elements.title.value = document.querySelector("#story-title").textContent;
+  draftForm.elements.idea.value = "A rover tracks a signal across a canyon and helps a stranded weather station send a report back to base.";
   draftForm.elements.language.value = "en-hi";
   draftForm.elements.title.focus();
 });

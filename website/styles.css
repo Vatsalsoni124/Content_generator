@@ -51,7 +51,7 @@ p { color: var(--muted); }
 .stage { width: 100%; aspect-ratio: 16 / 10; min-height: 240px; position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius); color: #fff; background: #0a3440; }
 .art, .stage::after, .water { position: absolute; inset: 0; pointer-events: none; }
 .art { z-index: -3; background: radial-gradient(ellipse at 36% 15%, #6daba5, #1b5a65 49%, #042433 90%); }
-.art::before { content: ""; display: block; position: absolute; inset: 0; background: url("reef.webp") center / cover; transform: scale(var(--zoom, 1.025)); transform-origin: var(--origin, center); transition: transform .75s cubic-bezier(.2,.75,.2,1), filter .75s; }
+.art::before { content: ""; display: block; position: absolute; inset: 0; background: var(--storyboard-art, url("reef.webp")) center / cover; transform: scale(var(--zoom, 1.025)); transform-origin: var(--origin, center); transition: transform .75s cubic-bezier(.2,.75,.2,1), filter .75s; }
 .stage::after { content: ""; z-index: -1; background: linear-gradient(#00141db7, transparent 30%, transparent 54%, #021217ed); }
 .stage[data-scene="1"] { --zoom: 1.15; --origin: 25% 52%; }
 .stage[data-scene="2"] { --zoom: 1.24; --origin: 82% 44%; }

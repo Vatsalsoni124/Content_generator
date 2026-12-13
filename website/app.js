@@ -1,4 +1,5 @@
-const scenes = [
+const storyboardScenes = document.querySelector("#storyboard-scenes");
+const scenes = storyboardScenes ? JSON.parse(storyboardScenes.textContent) : [
   {title: "The reef wakes", en: "A little fish hears a song across the reef.", hi: "एक छोटी मछली रीफ़ के पार एक गीत सुनती है।"},
   {title: "The call", en: "The fish follows the sound and finds a little whale.", hi: "मछली आवाज़ के पीछे जाती है और उसे एक छोटी व्हेल मिलती है।"},
   {title: "A trail of light", en: "Three jellyfish light a path through the garden.", hi: "तीन जेलीफ़िश बगीचे में रास्ता रोशन करती हैं।"},

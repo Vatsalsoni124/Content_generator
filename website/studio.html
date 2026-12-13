@@ -25,14 +25,14 @@
     <main id="workspace">
       <div class="studio-grid" data-enter>
         <section class="draft" aria-labelledby="title">
-          <p class="context">Studio · Draft workspace</p>
-          <h1 id="title">From first idea<br>to final frame.</h1>
-          <p>Give your animated short a title, a story idea, and a language.</p>
+          <p class="context">Creator studio</p>
+          <h1 id="title">Frame your<br><em>next story.</em></h1>
+          <p>Sketch a brief for your next animated short.</p>
           <form id="draft-form">
             <label for="draft-title">Project title</label>
-            <input id="draft-title" name="title" required maxlength="80" placeholder="The Lantern Garden">
+            <input id="draft-title" name="title" required maxlength="80" placeholder="The Signal at Dusk">
             <label for="draft-idea">Story idea</label>
-            <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A small turtle follows a trail of light and finds a friend."></textarea>
+            <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A rover finds a weather station still broadcasting from a distant canyon."></textarea>
             <label for="draft-language">Language</label>
             <select id="draft-language" name="language">
               <option value="en">English</option>
@@ -53,23 +53,31 @@
         </section>
         <section class="project" id="storyboard" aria-labelledby="story-title">
           <div class="section-head">
-            <div><p class="context">Sample storyboard</p><h2 id="story-title">A Song in the Reef</h2></div>
+            <div><p class="context">Sample storyboard</p><h2 id="story-title">The Signal at Dusk</h2></div>
             <div class="languages" role="group" aria-label="Caption language">
               <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
               <button type="button" data-lang="hi" aria-label="Hindi" aria-pressed="false">HI</button>
             </div>
           </div>
           <figure class="stage" id="stage" data-scene="0" data-playing="false">
-            <div class="art" role="img" aria-label="An amber fish swims through an underwater garden"></div>
-            <div class="water" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="art" role="img" aria-label="A rover approaches a radio observatory in a rust-colored canyon"></div>
+            <div class="signal-sweep" aria-hidden="true"></div>
             <div class="stage-top"><span>Scene preview</span><span id="stage-count">01 / 04</span></div>
             <figcaption class="stage-bottom">
-              <div><span id="stage-time">00:00 – 00:06</span><strong id="stage-title">The reef wakes</strong></div>
+              <div><span id="stage-time">00:00 – 00:06</span><strong id="stage-title">Approach</strong></div>
               <button id="motion" type="button" aria-pressed="false">Play motion</button>
             </figcaption>
           </figure>
           <ol class="scenes" aria-label="Scenes"></ol>
           <p id="caption" class="caption" aria-live="polite"></p>
+          <script id="storyboard-scenes" type="application/json">
+            [
+              {"title":"Approach","en":"A rover crosses the canyon as the last light fades.","hi":"दिन ढलते ही एक रोवर घाटी पार करता है।"},
+              {"title":"First contact","en":"A pulse leads the rover to an old weather station.","hi":"एक संकेत रोवर को पुराने मौसम केंद्र तक ले जाता है।"},
+              {"title":"The relay","en":"The rover helps the station send its last weather report.","hi":"रोवर मौसम केंद्र को उसकी आखिरी रिपोर्ट भेजने में मदद करता है।"},
+              {"title":"Clear skies","en":"The report reaches base. The crew lights a path home.","hi":"रिपोर्ट बेस तक पहुँचती है। दल वापसी के रास्ते पर रोशनी कर देता है।"}
+            ]
+          </script>
         </section>
         <section class="review" id="checks" aria-labelledby="checks-title">
           <div><p class="context">Review</p><h2 id="checks-title">Safety and quality checks</h2>
