@@ -29,6 +29,8 @@ Storage/hosting work is a prerequisite for live cloud jobs, not postponed until 
 
 ## Exact next step
 
+The private preview release has an offline editor and Linux image recipe. The [animation evaluation](ANIMATION_EVALUATION.md) defines a 30-second native-motion test for an eligible video provider. Use the [deployment runbook](DEPLOYMENT.md) for the private preview and production launch gates.
+
 Start Phase 1 with **C01**, a bounded provider feasibility spike: check the owner's HF eligibility without creating paid resources; inspect the exact owned Space/model licence/API; then, only with configured eligible credentials, submit and retrieve one real scene through the documented API, recording zero-cost entitlement and output/recovery evidence. Do not build a production adapter around an unverified endpoint.
 
 In parallel development (no runtime human creative step), prepare C02 structured text/scene-prompt evals using public/synthetic fixtures. If C01 fails, Phase 1 can still deliver text plans but the production direct-video path stays blocked. Do not claim end-to-end generation or invent a manual/still workaround.

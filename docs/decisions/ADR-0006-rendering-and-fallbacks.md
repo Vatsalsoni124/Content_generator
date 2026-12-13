@@ -22,6 +22,8 @@ Use verified provider-native narration only if exact script/language/intelligibi
 
 **No live production-eligible zero-cost video API is verified for this account.** First spike: an owned eligible HF ZeroGPU Gradio API serving a licensed Wan checkpoint. Host/model terms, credentials, supported outputs and quota remain untested. Meta/Vibes UI is not an adapter. Other candidates remain behind the same contract; paid Cloudflare/Google/Luma APIs cannot silently replace the free path. Unknown entitlement blocks; known temporary quota waits automatically. No unsupported endpoint/browser workaround.
 
+The separate `preview-video` command tests editing before C01 clears. It assembles up to four existing H.264 MP4s on a common 24 fps canvas. Optional motion-compensated retiming is recorded in its report. These silent review reels and their sources live in `video-previews/` outside the graph and carry `publishable: false`. Production scene timing continues to come from actual provider capabilities and canonical narration boundaries.
+
 ## Alternatives / trade-offs
 
 | Option | Benefit | Decision |

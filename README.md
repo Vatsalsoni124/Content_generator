@@ -26,6 +26,18 @@ Replace RUN_ID with the printed UUID. Dependencies need network access during in
 
 Exit codes: **0** complete/read success, **2** invalid input or execution failure, **3** blocked or waiting. Completed runs return their saved status on resume; failed runs use persisted checkpoints. Source, prompts and config are frozen per run; changes require a new run. A hard crash can retain the five-minute fixture lease until expiry.
 
+## Longer private previews
+
+With FFmpeg and ffprobe on PATH, run the offline editor on the existing Krea clip:
+
+```sh
+uv run content-generator preview-video .local/mcp-video-feasibility/krea-ltx-rabbit.mp4 --speed 0.5 --data-dir .local/animation-test
+```
+
+Pass up to four ordered local H.264 MP4s, each 0.5–20.1 seconds, up to 64 MiB and at most 1920 pixels along either axis. The default preserves native timing to the nearest output frame below the original duration. `--speed` between 0.5 and 1 enables optional motion-compensated slow motion. The editor pads to 896×504, outputs a 24 fps silent reel, and records source checksums, frame ranges and an output checksum in `video-previews/<UUID>/report.json`. Source audio is omitted. Inspect motion-sensitive shots at native speed when the interpolation distorts edges. All previews are permanently private and unpublishable.
+
+The [animation evaluation](docs/ANIMATION_EVALUATION.md) describes the scored rabbit edit and the next native-generation test. The [deployment runbook](docs/DEPLOYMENT.md) covers the private preview image and the production launch gates.
+
 ## Failure examples and verification
 
 ```sh

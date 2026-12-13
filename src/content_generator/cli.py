@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -15,6 +16,10 @@ from content_generator.storage.local import LocalStore, utcnow
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description="Phase 0 offline fixture pipeline; no live APIs.")
     commands = result.add_subparsers(dest="command", required=True)
+    preview = commands.add_parser("preview-video", help="edit private MP4 shots for playback")
+    preview.add_argument("sources", nargs="+", type=Path, metavar="MP4", help="one to four shots")
+    preview.add_argument("--speed", type=float, default=1.0, help="playback speed from 0.5 to 1.0")
+    preview.add_argument("--data-dir", type=Path)
     for name in ("run", "list-runs", "show-run", "retention-plan"):
         command = commands.add_parser(name)
         command.add_argument("--data-dir", type=Path)
@@ -43,6 +48,30 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.command == "preview-video":
+        from content_generator.pipeline.video_preview import render_preview
+
+        try:
+            folder = render_preview(
+                args.sources, settings.data_directory(args.data_dir), args.speed
+            )
+        except FileNotFoundError:
+            print("Video preview needs ffmpeg and ffprobe on PATH.", file=sys.stderr)
+            return 2
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"{type(exc).__name__}: video preview failed.", file=sys.stderr)
+            return 2
+        print(
+            json.dumps(
+                {
+                    "video": str(folder / "preview.mp4"),
+                    "report": str(folder / "report.json"),
+                    "publishable": False,
+                },
+                indent=2,
+            )
+        )
+        return 0
     if args.command in {"run", "retention-plan"} and not args.dry_run:
         print(
             "Phase 0 supports --dry-run only; live adapters are not implemented.", file=sys.stderr
