@@ -58,6 +58,7 @@ jobs:
         with:
           name: tested-image
           path: preview.tar.gz
+          overwrite: true
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
@@ -82,6 +83,16 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
           docker tag content-generator-preview:ci "$image"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "$image"
-          docker logout ghcr.io
+          trap 'docker logout ghcr.io' EXIT
+          for delay in 0 10 30; do
+            sleep "$delay"
+            if docker push "$image"; then
+              break
+            fi
+            if [ "$delay" = 30 ]; then
+              echo "::error::Registry rejected the preview after three attempts."
+              exit 1
+            fi
+          done
+          docker manifest inspect "$image" > /dev/null
           echo "Deployed \`$image\`" >> "$GITHUB_STEP_SUMMARY"

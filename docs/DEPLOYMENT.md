@@ -8,7 +8,7 @@ Pushes to `main` run the Windows and Linux checks, build the Docker image and te
 
 The [Run preview workflow](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml) pulls that tag, runs the selected fixture with networking disabled and checks the saved status using a second container. Safe and repaired runs must complete. Unsafe, uncertain, unavailable and quota scenarios must return their corresponding block or wait state. An unexpected status fails the job. Each dispatch starts a new run. Download the public fixture records within seven days. Each runner discards its scratch database after the job.
 
-If a deployment fails, inspect the failed step and rerun it for a transient error. A dispatch for a missing image fails at pull time. For a code regression, revert the faulty change through Git and let the checks deploy the corrected commit. Private media stays on the operator's machine.
+The deploy job retries a failed registry push twice after 10 and 30 seconds, then checks that the remote manifest is readable. If the job still fails, inspect the failed step and rerun it for a transient error. A dispatch for a missing image fails at pull time. For a code regression, revert the faulty change through Git and let the checks deploy the corrected commit. Private media stays on the operator's machine.
 
 ## Private preview release
 
