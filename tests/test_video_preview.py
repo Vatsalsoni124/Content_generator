@@ -64,3 +64,39 @@ def test_failed_preview_leaves_no_partial_artifacts(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="local MP4"):
         render_preview([tmp_path / "missing.mp4"], tmp_path)
     assert not list((tmp_path / "video-previews").iterdir())
+
+
+@pytest.mark.skipif(
+    not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="requires FFmpeg and ffprobe"
+)
+def test_ten_cloud_length_shots_keep_fractional_frames(tmp_path: Path) -> None:
+    paths = []
+    for index in range(10):
+        source = tmp_path / f"shot-{index}.mp4"
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-nostdin",
+                "-f",
+                "lavfi",
+                "-i",
+                f"testsrc2=s={160 + index * 2}x90:r=30:duration=5.9",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "ultrafast",
+                str(source),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        paths.append(source)
+    folder = render_preview(paths, tmp_path)
+    report = PreviewReport.model_validate_json((folder / "report.json").read_bytes())
+    assert report.media.duration == 59
+    assert report.media.nb_read_frames == 59 * 24
+    assert [shot.start_frame for shot in report.shots] == [(i * 59 * 24) // 10 for i in range(10)]
+    with pytest.raises(ValueError, match="one to 10"):
+        render_preview(paths + [paths[0]], tmp_path)

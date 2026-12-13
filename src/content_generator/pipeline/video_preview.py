@@ -14,7 +14,7 @@ from content_generator.pipeline.media_tools import FRAME_SIZE, run_media_tool
 from content_generator.storage.local import utcnow
 
 FPS: Final = 24
-MAX_CLIPS = 4
+MAX_CLIPS = 10
 MAX_BYTES = 64 * 1024 * 1024
 MAX_SHOT_SECONDS = 20.1
 MIN_SPEED = 0.5
@@ -85,7 +85,7 @@ def _artifact(path: Path) -> ArtifactRef:
 def render_preview(sources: list[Path], data_dir: Path, speed: float = 1.0) -> Path:
     """Edit existing private video clips into a silent, unpublishable continuity preview."""
     if not 1 <= len(sources) <= MAX_CLIPS:
-        raise ValueError("supply one to four MP4 clips")
+        raise ValueError(f"supply one to {MAX_CLIPS} MP4 clips")
     if not MIN_SPEED <= speed <= 1.0:
         raise ValueError("speed must be between 0.5 and 1.0")
 
@@ -98,6 +98,7 @@ def render_preview(sources: list[Path], data_dir: Path, speed: float = 1.0) -> P
         filters: list[str] = []
         shots: list[PreviewShot] = []
         frame_count = 0
+        elapsed_seconds = 0.0
         width, height = FRAME_SIZE
         for index, source in enumerate(sources):
             if source.suffix.lower() != ".mp4" or not source.is_file():
@@ -111,7 +112,10 @@ def render_preview(sources: list[Path], data_dir: Path, speed: float = 1.0) -> P
             media = _video_stream(snapshot)
             if media.duration > MAX_SHOT_SECONDS:
                 raise ValueError("each shot must be at most 20.1 seconds")
-            frames = math.floor(media.duration * FPS / speed + 0.0001)
+            # Quantize the accumulated timeline so fractional frames survive successive cuts.
+            elapsed_seconds += media.duration
+            end_frame = math.floor(elapsed_seconds * FPS / speed + 0.001)
+            frames = end_frame - frame_count
             shots.append(
                 PreviewShot(
                     source=_artifact(snapshot),
@@ -120,8 +124,10 @@ def render_preview(sources: list[Path], data_dir: Path, speed: float = 1.0) -> P
                     frame_count=frames,
                 )
             )
-            frame_count += frames
-            args.extend(("-protocol_whitelist", "file", "-f", "mov", "-i", str(snapshot)))
+            frame_count = end_frame
+            args.extend(
+                ("-threads", "2", "-protocol_whitelist", "file", "-f", "mov", "-i", str(snapshot))
+            )
             timing = f"fps={FPS}"
             if speed < 1:
                 timing = f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1"

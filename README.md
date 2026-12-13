@@ -44,7 +44,7 @@ With FFmpeg and ffprobe on PATH, run the offline editor on the existing Krea cli
 uv run content-generator preview-video .local/mcp-video-feasibility/krea-ltx-rabbit.mp4 --speed 0.5 --data-dir .local/animation-test
 ```
 
-Pass up to four ordered local H.264 MP4s, each 0.5–20.1 seconds, up to 64 MiB and at most 1920 pixels along either axis. The default preserves native timing to the nearest output frame below the original duration. `--speed` between 0.5 and 1 enables optional motion-compensated slow motion. The editor pads to 896×504, outputs a 24 fps silent reel, and records source checksums, frame ranges and an output checksum in `video-previews/<UUID>/report.json`. Source audio is omitted. Inspect motion-sensitive shots at native speed when the interpolation distorts edges. All previews are permanently private and unpublishable.
+Pass up to ten ordered local H.264 MP4s, each 0.5–20.1 seconds, up to 64 MiB and at most 1920 pixels along either axis. The editor rounds cuts on a continuous timeline so ten 5.9-second clips span exactly 59 seconds. `--speed` between 0.5 and 1 enables optional motion-compensated slow motion. The editor pads to 896×504, outputs a 24 fps silent reel, and records source checksums, frame ranges and an output checksum in `video-previews/<UUID>/report.json`. Source audio is omitted. Inspect motion-sensitive shots at native speed when the interpolation distorts edges. All previews are permanently private and unpublishable.
 
 The [animation evaluation](docs/ANIMATION_EVALUATION.md) describes the scored rabbit edit and the next native-generation test. The [deployment runbook](docs/DEPLOYMENT.md) covers the private preview image and the production launch gates.
 

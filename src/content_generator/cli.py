@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ def parser() -> argparse.ArgumentParser:
     sample.add_argument("source", type=Path)
     sample.add_argument("--data-dir", type=Path)
     preview = commands.add_parser("preview-video", help="edit private MP4 shots for playback")
-    preview.add_argument("sources", nargs="+", type=Path, metavar="MP4", help="one to four shots")
+    preview.add_argument("sources", nargs="+", type=Path, metavar="MP4", help="one to ten shots")
     preview.add_argument("--speed", type=float, default=1.0, help="playback speed from 0.5 to 1.0")
     preview.add_argument("--data-dir", type=Path)
     for name in ("run", "list-runs", "show-run", "retention-plan"):
@@ -98,7 +99,11 @@ def main(argv: list[str] | None = None) -> int:
 
         print(json.dumps(demo_plan(), indent=2))
         return 0
-    store = LocalStore(settings.data_directory(args.data_dir))
+    try:
+        store = LocalStore(settings.data_directory(args.data_dir))
+    except (OSError, sqlite3.Error):
+        print("Cannot open run storage. Check --data-dir and write access.", file=sys.stderr)
+        return 2
     try:
         if args.command == "list-runs":
             output: object = [r.model_dump(mode="json") for r in store.list_runs()]
