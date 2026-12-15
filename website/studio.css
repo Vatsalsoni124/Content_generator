@@ -105,6 +105,34 @@ body:has(:is(input, textarea, select):hover) :is(.pointer, .ring) { display: non
 #storyboard .rmc-ghost-b .rmc-gstats { gap: 15px }
 #storyboard .rmc-ghost-b .rmc-gbtn { padding-inline: 16px }
 .tracking #storyboard button { cursor: none }
+#generate {
+  width: min(86%, 1130px);
+  margin: auto;
+  padding: 70px 0 90px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1fr);
+  gap: clamp(56px, 6vw, 98px);
+  font-size: 15px;
+}
+#generate h2 { margin: 18px 0; font-size: clamp(44px, 5vw, 74px) }
+#generate p { color: var(--muted); margin-bottom: 18px }
+#generate a { color: var(--rust); text-decoration: underline; text-underline-offset: 4px }
+#video-form { margin: 0 0 20px }
+#scene-summary { margin-top: 9px }
+.clip-options { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px }
+.consent { justify-content: flex-start; align-items: start; margin-bottom: 22px }
+#pay { width: 20px; min-height: 20px; flex-shrink: 0; accent-color: var(--rust) }
+#video-form :disabled { opacity: .7 }
+#result { display: block; width: 100%; margin-bottom: 16px; border-radius: 14px }
+#file { display: block; margin-bottom: 12px }
+@media (max-width: 925px) {
+  #generate { width: min(88%, 530px); grid-template-columns: minmax(0, 1fr); gap: 18px }
+}
+@media (max-width: 620px) {
+  nav a[href="#checks"] { display: none }
+  .clip-options { grid-template-columns: minmax(0, 1fr) }
+}
 .review {
   text-align: center;
   padding: clamp(88px, 13svh, 165px) var(--edge);

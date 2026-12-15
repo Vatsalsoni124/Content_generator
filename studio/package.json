@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "serve": "node serve.mjs",
     "demo": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "watch": "vite build --watch"

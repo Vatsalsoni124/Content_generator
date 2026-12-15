@@ -1,6 +1,6 @@
 # Providers and eligibility
 
-All implemented providers are mocks. [Protocols](../src/content_generator/providers/interfaces.py) isolate vendor code. Cloud free models are selected per role, not by arbitrary availability.
+The Python pipeline uses mocks. [Protocols](../src/content_generator/providers/interfaces.py) isolate vendor code. Cloud free models are selected per role, not by arbitrary availability. Studio has an independent [opt-in paid Replicate preview](decisions/ADR-0013-paid-preview.md) with a fixed video model, separate credentials and no publication or pipeline handoff.
 
 | Protocol | Operations | Mock / live direction |
 | --- | --- | --- |

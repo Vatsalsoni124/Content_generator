@@ -8,7 +8,8 @@
   <link rel="preload" href="BigShoulders.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="archive.css">
   <link rel="stylesheet" href="studio-assets/storyboard.css">
-  <link rel="stylesheet" href="studio.css?v=stories">
+  <link rel="stylesheet" href="studio.css?v=video">
+  <script src="video.js" defer></script>
   <script src="studio-assets/storyboard.js?v=stories" defer></script>
   <script src="motion.js" defer></script>
   <script src="studio.js?v=stories" defer></script>
@@ -22,6 +23,7 @@
     <nav aria-label="Studio">
       <a href="#workspace">Draft</a>
       <a href="#storyboard">Storyboard</a>
+      <a href="#generate">Generate</a>
       <a href="#checks">Review</a>
     </nav>
   </header>
@@ -64,6 +66,35 @@
         </section>
       </div>
     </div>
+    <section id="generate" aria-labelledby="video-title">
+      <div>
+        <p class="label">Paid API · Replicate</p>
+        <h2 id="video-title">Generate a clip</h2>
+        <p>Make one private animation with Google Veo 3.1 Fast. Choose a scene below. Your free-text draft stays in this tab.</p>
+        <p><a href="https://replicate.com/account/api-tokens" target="_blank" rel="noopener noreferrer">Create a dedicated token ↗</a> ·
+          <a href="https://replicate.com/google/veo-3.1-fast" target="_blank" rel="noopener noreferrer">Check current pricing ↗</a></p>
+        <p>Use a funded Replicate account. This site’s backend forwards your token to Replicate for this job. It does not save it. Only use a server you trust.</p>
+      </div>
+      <div>
+        <form id="video-form" hidden autocomplete="off">
+          <label class="label" for="scene">Scene</label>
+          <select id="scene" required></select>
+          <p id="scene-summary"></p>
+          <div class="clip-options">
+            <div><label class="label" for="art">Style</label><select id="art"></select></div>
+            <div><label class="label" for="voice">Narration</label><select id="voice"></select></div>
+          </div>
+          <label class="label" for="token">Replicate API token</label>
+          <input id="token" type="password" autocomplete="off" spellcheck="false" required maxlength="40" pattern="r8_[A-Za-z0-9_\-]{37}" placeholder="r8_…" title="Enter a 40-character Replicate token starting with r8_">
+          <label class="consent"><input type="checkbox" id="pay" required> I’m an adult authorized to use this account. I agree to pay Replicate for one clip at its current rate.</label>
+          <button class="button primary round">Generate paid clip</button>
+        </form>
+        <p id="video-status" role="status">Checking video service…</p>
+        <video id="result" controls playsinline hidden></video>
+        <a id="file" target="_blank" rel="noopener noreferrer" hidden>Open video to save ↗</a>
+        <a href="https://replicate.com/predictions" target="_blank" rel="noopener noreferrer">Replicate job history ↗</a>
+      </div>
+    </section>
     <section class="dark review" id="checks" aria-labelledby="checks-title">
       <p class="label">Review</p>
       <h2 id="checks-title">Safety and <em>quality checks</em></h2>

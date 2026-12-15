@@ -6,6 +6,10 @@ An adult-operated system for original animated poems and stories for ages 4–7 
 
 **Preview release.** The pipeline uses authored examples to produce JSON records, four simulated drafts and simulated reminders. A separate FFmpeg command assembles private MP4 previews. Production generation remains blocked pending provider rights, reliable quota, durable storage and automated media validation.
 
+## Paid video preview
+
+For the separate paid video preview, use Node 24 and run `npm --prefix studio run serve` from the repository root. Open [Generate a clip](http://127.0.0.1:8788/studio.html#generate). Read the [paid preview guide](docs/decisions/ADR-0013-paid-preview.md) before using a token. This optional preview generates a single private clip. The Python pipeline and GitHub simulation never spend credits.
+
 ## Run on GitHub
 
 Repository maintainers can open [Run preview](https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml), select **Run workflow** on `main` and choose a scenario. Use `safe` for a complete run, `repair_once` for targeted recovery or `unsafe` to check the safety block. After the workflow finishes, download the `preview-<number>` artifact for the saved history and stage outputs.
