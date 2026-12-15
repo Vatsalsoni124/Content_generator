@@ -3,74 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try the Content Generator Studio prototype. Plan an animated short and review an interactive sample storyboard.">
+  <meta name="description" content="Draft an animated short in Content Generator Studio and explore a sample storyboard in English or Hindi.">
   <title>Studio — Content Generator</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="BigShoulders.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="archive.css">
   <link rel="stylesheet" href="studio.css">
   <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
   <script src="studio.js" defer></script>
 </head>
 <body class="studio-page">
-  <a class="skip" href="#workspace">Skip to workspace</a>
-  <div class="site">
-    <header class="header">
-      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span> Content Generator</a>
-      <nav aria-label="Studio">
-        <a href="#workspace">Draft</a>
-        <a href="#storyboard">Storyboard</a>
-        <a href="#checks">Review</a>
-      </nav>
-      <a class="repo" href="designs.html">Compare designs ↗</a>
-    </header>
-    <main id="workspace">
-      <div class="studio-grid" data-enter>
-        <section class="draft" aria-labelledby="title">
-          <p class="context">Creator studio</p>
-          <h1 id="title">Frame your<br><em>next story.</em></h1>
-          <p>Sketch a brief for your next animated short.</p>
-          <form id="draft-form">
-            <label for="draft-title">Project title</label>
-            <input id="draft-title" name="title" required maxlength="80" placeholder="The Signal at Dusk">
-            <label for="draft-idea">Story idea</label>
-            <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A rover finds a weather station still broadcasting from a distant canyon."></textarea>
-            <label for="draft-language">Language</label>
-            <select id="draft-language" name="language">
-              <option value="en">English</option>
-              <option value="hi">Hindi</option>
-              <option value="en-hi">English and Hindi</option>
-            </select>
-            <div class="actions">
-              <button class="button primary" type="submit">Save draft</button>
-              <button class="button secondary" type="button" id="load-example">Load example</button>
-            </div>
-          </form>
-          <p id="draft-status" class="draft-status" role="status"></p>
-          <section id="saved-draft" class="saved-draft" aria-labelledby="saved-title" hidden>
-            <h2 id="saved-title"></h2>
-            <p id="saved-idea"></p>
-            <button class="button secondary" type="button" id="download-draft">Download draft JSON</button>
-          </section>
-        </section>
-        <section class="project" id="storyboard" aria-labelledby="story-title">
-          <div class="section-head">
-            <div><p class="context">Sample storyboard</p><h2 id="story-title">The Signal at Dusk</h2></div>
-            <div class="languages" role="group" aria-label="Caption language">
-              <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
-              <button type="button" data-lang="hi" aria-label="Hindi" aria-pressed="false">HI</button>
-            </div>
+  <a class="skip" href="#draft-title">Skip to draft</a>
+  <div class="pointer" aria-hidden="true"></div>
+  <div class="ring" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="index.html">Content Generator</a>
+    <nav aria-label="Studio">
+      <a href="#workspace">Draft</a>
+      <a href="#storyboard">Storyboard</a>
+      <a href="#checks">Review</a>
+    </nav>
+  </header>
+  <main>
+    <div id="workspace">
+      <section class="draft" aria-labelledby="wordmark">
+        <div class="intro">
+          <p class="label"><span>01</span> — New draft</p>
+          <h1 id="wordmark"><span class="face">Creator studio</span></h1>
+        </div>
+        <p class="guide">Sketch a brief for your next animated short.</p>
+        <form id="draft-form">
+          <label class="label" for="draft-title">Project title</label>
+          <input id="draft-title" name="title" required maxlength="80" placeholder="The Signal at Dusk">
+          <label class="label" for="draft-idea">Story idea <span id="length" aria-hidden="true">0 / 500</span></label>
+          <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A rover finds a weather station still broadcasting from a distant canyon."></textarea>
+          <label class="label" for="draft-language">Language</label>
+          <select id="draft-language" name="language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="en-hi">English and Hindi</option>
+          </select>
+          <div class="actions">
+            <button class="button round primary" type="submit">Save draft</button>
+            <button class="button round" type="button" id="load-example">Load example</button>
           </div>
-          <figure class="stage" id="stage" data-scene="0" data-playing="false">
-            <div class="art" role="img" aria-label="A rover approaches a radio observatory in a rust-colored canyon"></div>
-            <div class="signal-sweep" aria-hidden="true"></div>
-            <div class="stage-top"><span>Scene preview</span><span id="stage-count">01 / 04</span></div>
-            <figcaption class="stage-bottom">
-              <div><span id="stage-time">00:00 – 00:06</span><strong id="stage-title">Approach</strong></div>
-              <button id="motion" type="button" aria-pressed="false">Play motion</button>
-            </figcaption>
-          </figure>
-          <ol class="scenes" aria-label="Scenes"></ol>
-          <p id="caption" class="caption" aria-live="polite"></p>
-          <script id="storyboard-scenes" type="application/json">
+        </form>
+        <p id="draft-status" role="status"></p>
+        <section id="saved-draft" aria-labelledby="saved-title" hidden>
+          <h2 id="saved-title"></h2>
+          <p id="saved-idea"></p>
+          <button class="button round" type="button" id="download-draft">Download draft JSON</button>
+        </section>
+      </section>
+
+      <section class="project" id="storyboard" aria-labelledby="story-title">
+        <div class="board-head">
+          <p class="label"><span>02</span> — Sample storyboard</p>
+          <div class="languages" role="group" aria-label="Caption language">
+            <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="hi" aria-label="Hindi" aria-pressed="false">HI</button>
+          </div>
+        </div>
+        <figure class="print" id="stage" data-scene="0" data-playing="false">
+          <div class="art" role="img" aria-label="A rover approaches a radio observatory in a rust-colored canyon"></div>
+          <figcaption>
+            <div>
+              <h2 id="story-title">The Signal at Dusk</h2>
+              <p class="label"><span id="stage-title">Approach</span> · <span id="stage-time">00:00 – 00:06</span></p>
+            </div>
+            <button id="motion" class="round" type="button" aria-pressed="false" title="Play motion">Play motion</button>
+          </figcaption>
+        </figure>
+        <p id="caption" aria-live="polite"></p>
+        <ol class="scenes prints" aria-label="Scenes"></ol>
+        <span id="stage-count" class="label">01 / 04</span>
+        <script id="storyboard-scenes" type="application/json">
             [
               {"title":"Approach","en":"A rover crosses the canyon as the last light fades.","hi":"दिन ढलते ही एक रोवर घाटी पार करता है।"},
               {"title":"First contact","en":"A pulse leads the rover to an old weather station.","hi":"एक संकेत रोवर को पुराने मौसम केंद्र तक ले जाता है।"},
@@ -78,16 +85,18 @@
               {"title":"Clear skies","en":"The report reaches base. The crew lights a path home.","hi":"रिपोर्ट बेस तक पहुँचती है। दल वापसी के रास्ते पर रोशनी कर देता है।"}
             ]
           </script>
-        </section>
-        <section class="review" id="checks" aria-labelledby="checks-title">
-          <div><p class="context">Review</p><h2 id="checks-title">Safety and quality checks</h2>
-            <p>Try a simulated complete run or see how the pipeline blocks an unsafe draft.</p>
-          </div>
-          <a class="button secondary" href="https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml">Open hosted preview ↗</a>
-        </section>
-      </div>
-    </main>
-    <footer><span>Content Generator</span><span>Studio prototype · saves drafts in this tab</span></footer>
-  </div>
+      </section>
+    </div>
+    <section class="dark review" id="checks" aria-labelledby="checks-title">
+      <p class="label"><span>03</span> — Review</p>
+      <h2 id="checks-title">Safety and <em>quality checks</em></h2>
+      <p>Run a simulation on GitHub to see how a sample draft passes review or gets blocked.</p>
+      <a class="button" href="https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml">Open hosted preview ↗</a>
+    </section>
+  </main>
+  <footer class="dark">
+    <a class="brand" href="index.html">Content Generator</a>
+    <a class="label" href="designs.html">Compare designs ↗</a>
+  </footer>
 </body>
 </html>
