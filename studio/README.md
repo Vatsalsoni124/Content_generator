@@ -6,6 +6,8 @@ Open [Studio](../website/studio.html) directly or serve `website` on localhost. 
 
 Studio uses two aligned columns above 925 CSS pixels and stacks the storyboard below the form on smaller screens. Check both the full card and its expanded captions at short laptop heights when adjusting form spacing.
 
+When updating `website/studio.css` or `website/studio.js`, change the corresponding `?v=` value in `website/studio.html` so returning browsers fetch the matching file. The original unversioned URLs can still be cached from the dark Studio prototype.
+
 Run these commands from the repository root with Node 22.12+ or Node 24.
 
 ```sh
