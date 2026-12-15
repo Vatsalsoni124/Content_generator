@@ -4,6 +4,8 @@ Open [Studio](../website/studio.html) directly or serve `website` on localhost. 
 
 ## Build
 
+Studio uses two aligned columns above 925 CSS pixels and stacks the storyboard below the form on smaller screens. Check both the full card and its expanded captions at short laptop heights when adjusting form spacing.
+
 Run these commands from the repository root with Node 22.12+ or Node 24.
 
 ```sh
