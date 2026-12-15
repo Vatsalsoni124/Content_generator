@@ -10,11 +10,6 @@ const feature = document.querySelector(".feature");
 const number = value => String(value).padStart(2, "0");
 let selected = -1;
 
-// Keep links to the original design chooser working.
-if (new URLSearchParams(location.search).has("design")) {
-  location.replace("designs.html" + location.search + location.hash);
-}
-
 function print(sample, index, tag) {
   const frame = document.createElement(tag);
   frame.className = "print";
@@ -180,7 +175,7 @@ if (samples.length) {
 } else {
   // Keep the public checkout useful without shipping private video or posters.
   const boards = [
-    {poster: "reef.webp", title: "A Song in the Reef", url: "designs.html#storyboard"},
+    {poster: "reef.webp", title: "A Song in the Reef", url: "studio.html?story=reef#storyboard"},
     {poster: "signal-at-dusk.webp", title: "The Signal at Dusk", url: "studio.html#storyboard"}
   ];
   boards.forEach((board, index) => {

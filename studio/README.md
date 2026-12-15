@@ -1,6 +1,6 @@
 # Studio storyboard
 
-Open [Studio](../website/studio.html) directly or serve `website` on localhost. The draft form still saves to the current tab and exports JSON. Hover, focus, or tap the photo for scene controls and captions. The arrow keys move between scenes. Escape closes the preview. Play preview advances the four sample photographs every six seconds. This storyboard is a reference for drafting and never enters the video pipeline.
+Open [Studio](../website/studio.html) directly or serve `website` on localhost. Choose Canyon or Reef. Switching samples preserves the draft until you select Load example. Hover, focus, or tap the card for captions and scene controls. The arrow keys move between scenes. Escape closes the preview. Play preview advances every six seconds. Canyon uses four photographs and Reef uses four views of the original illustration. These samples never enter the video pipeline.
 
 ## Build
 

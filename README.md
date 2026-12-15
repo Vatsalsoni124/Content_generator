@@ -14,7 +14,7 @@ The hosted job accepts fixture names only. Logs and scenario artifacts are publi
 
 ## Animation archive
 
-Open [website/index.html](website/index.html) locally. Both **Open Generator** buttons lead to [Studio](website/studio.html), where you can save a draft in the current tab, download JSON, review the sample storyboard in English or Hindi, and follow the hosted preview link. The CLI remains the offline generator. The [four original designs](website/designs.html) are still available.
+Open [website/index.html](website/index.html) locally. Both **Open Generator** buttons lead to [Studio](website/studio.html). Choose Canyon or Reef to review a storyboard in English or Hindi. **Load example** copies the selected story into the form. Save a draft in the current tab, download JSON, or follow the hosted preview link. The CLI remains the offline generator.
 
 The static site uses HTML, CSS and JavaScript. To build the local gallery, put the original MP4s under `.local/` as listed in `SAMPLES` in [scripts/prepare_showcase.py](scripts/prepare_showcase.py). With Python 3.12 and FFmpeg including ffprobe and libwebp, run the following from the repository root.
 

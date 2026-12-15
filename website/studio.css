@@ -20,8 +20,13 @@ nav a:last-child { order: 0 }
   padding: clamp(110px, 15svh, 170px) 0 clamp(58px, 8svh, 100px);
 }
 .label { font: 600 12px/1.5 var(--mono); letter-spacing: .15em; text-transform: uppercase }
-.intro .label, #board-title { display: flex; align-items: center; gap: 10px; color: var(--muted) }
-.intro .label::before, #board-title::before { content: ""; width: 7px; height: 7px; background: var(--orange); border-radius: 50% }
+.intro .label, .story-options { display: flex; align-items: center; gap: 10px; color: var(--muted) }
+.intro .label::before { content: ""; width: 7px; height: 7px; background: var(--orange); border-radius: 50% }
+.story-options button { min-height: 44px; padding-inline: 5px }
+.story-options button:is(:hover, [aria-pressed=true]) { color: var(--rust); text-decoration: underline; text-underline-offset: 7px }
+#storyboard .reef .rmc-slide:nth-child(2) { scale: 1.15; transform-origin: 25% 52% }
+#storyboard .reef .rmc-slide:nth-child(3) { scale: 1.24; transform-origin: 82% 44%; filter: saturate(1.21) }
+#storyboard .reef .rmc-slide:nth-child(4) { scale: 1.08; transform-origin: 67% 42%; filter: brightness(1.14) }
 h1 { font-size: min(5.95vw, 87px); letter-spacing: .008em; margin: 24px 0; white-space: nowrap }
 .guide { color: #514a45; font-size: clamp(15px, 1.15vw, 18px) }
 form { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(28px, 4.5svh, 46px) }

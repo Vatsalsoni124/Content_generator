@@ -32,8 +32,11 @@ draftForm.addEventListener("submit", event => {
 });
 
 document.querySelector("#load-example").addEventListener("click", () => {
-  draftForm.elements.title.value = "The Signal at Dusk";
-  draftForm.elements.idea.value = "A traveller follows three notes echoing through a canyon, finds a radio telescope and sings a duet with a distant observatory.";
+  const reef = document.querySelector("#storyboard .reef");
+  draftForm.elements.title.value = reef ? "A Song in the Reef" : "The Signal at Dusk";
+  draftForm.elements.idea.value = reef
+    ? "A little fish follows a song through the reef and helps a lost whale find its way home."
+    : "A traveller follows three notes echoing through a canyon, finds a radio telescope and sings a duet with a distant observatory.";
   draftForm.elements.language.value = "en-hi";
   updateLength();
   draftForm.elements.title.focus();

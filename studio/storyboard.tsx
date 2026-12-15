@@ -4,7 +4,7 @@ import ReadingMorphCard from "@/components/ui/reading-morph-card"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
-const scenes = [
+const canyon = [
   {
     src: "studio-assets/canyon.webp",
     alt: "A lone traveller in a glowing sandstone canyon.",
@@ -34,15 +34,24 @@ const scenes = [
     hi: "घाटी के उस पार की वेधशाला तीन नए सुरों से जवाब देती है। दोनों मिलकर गीत पूरा करते हैं।",
   },
 ]
+const reef = [
+  { name: "The reef wakes", en: "A little fish hears a song across the reef.", hi: "एक छोटी मछली रीफ़ के पार एक गीत सुनती है।" },
+  { name: "The call", en: "The fish follows the sound and finds a little whale.", hi: "मछली आवाज़ के पीछे जाती है और उसे एक छोटी व्हेल मिलती है।" },
+  { name: "A trail of light", en: "Three jellyfish light a path through the garden.", hi: "तीन जेलीफ़िश बगीचे में रास्ता रोशन करती हैं।" },
+  { name: "Home together", en: "The whale hears its mother answer and swims home.", hi: "व्हेल अपनी माँ की आवाज़ सुनकर घर की ओर तैरती है।" },
+].map(scene => ({ ...scene, src: "reef.webp", alt: "An amber fish swims through an underwater garden." }))
 const seconds = 6
-const stats = [
-  { value: String(scenes.length).padStart(2, "0"), label: "Scenes" },
-  { value: scenes.length * seconds + " sec", label: "Duration" },
-  { value: "EN / HI", label: "Captions" },
-  { value: "Story", label: "Format", restOnly: true },
-]
 
 function Storyboard() {
+  const [isReef, setReef] = useState(new URLSearchParams(location.search).get("story") === "reef")
+  const scenes = isReef ? reef : canyon
+  const stats = [
+    { value: String(scenes.length).padStart(2, "0"), label: "Scenes" },
+    { value: scenes.length * seconds + " sec", label: "Duration" },
+    { value: "EN / HI", label: "Captions" },
+    { value: "Story", label: "Format", restOnly: true },
+  ]
+
   const [language, setLanguage] = useState<"en" | "hi">("en")
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -56,7 +65,17 @@ function Storyboard() {
   return (
     <>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="label" id="board-title">Sample storyboard</h2>
+        <div role="group" aria-label="Sample storyboard" className="story-options">
+          {["Canyon", "Reef"].map(name =>
+            <button key={name} type="button" className="label" aria-pressed={isReef === (name === "Reef")}
+              onClick={() => {
+                if (isReef === (name === "Reef")) return
+                setPlaying(false)
+                setIndex(0)
+                setReef(name === "Reef")
+              }}>{name}</button>
+          )}
+        </div>
         <div className="flex" role="group" aria-label="Caption language">
           {(["en", "hi"] as const).map(lang =>
             <button key={lang} type="button" data-lang={lang}
@@ -70,7 +89,9 @@ function Storyboard() {
         </div>
       </div>
       <ReadingMorphCard
-        title="The Signal at Dusk"
+        key={isReef ? "reef" : "canyon"}
+        className={isReef ? "reef" : "canyon"}
+        title={isReef ? "A Song in the Reef" : "The Signal at Dusk"}
         author={`Scene 0${index + 1} · ${scene.name}`}
         synopsis={scene[language]}
         synopsisLang={language}
