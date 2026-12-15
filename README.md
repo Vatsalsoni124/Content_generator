@@ -25,7 +25,9 @@ uv run python -m http.server 8765 --bind 127.0.0.1 --directory website
 
 Visit [the local archive](http://127.0.0.1:8765/). Change the sample list to swap sources, titles, accessible descriptions, poster times or the featured opening, then rerun the preparation script. It copies each MP4 unchanged and generates WebP stills and a browser catalog with measured durations and dimensions. Use arrow keys, Home, End, the print thumbnails or a horizontal swipe to select a sample. Press Play to load the video.
 
-The current clips are **private, unpublishable previews**. Keep the generated `website/reels/` directory out of public deployments and source control. A clean checkout without those files offers the sample storyboards instead. The locally bundled [Anton typeface](website/Anton-OFL.txt) includes its license.
+On a desktop, move the pointer over the introduction to tilt the layered title and prints. The orange dot marks the pointer position. The ring trails behind it, and outlined buttons move slightly toward it. Click either neighboring film title to switch samples. Touch and reduced-motion users keep standard controls. The [Big Shoulders variable font](website/BigShoulders-OFL.txt) is bundled locally.
+
+The current clips are **private, unpublishable previews**. Keep the generated `website/reels/` directory out of public deployments and source control. A clean checkout without those files offers the sample storyboards instead.
 
 ## How it works in plain words
 

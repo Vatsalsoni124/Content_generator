@@ -7,52 +7,55 @@
   <meta name="site-kind" content="software">
   <meta name="description" content="Explore the Content Generator animation archive and plan your own short stories and poems in English and Hindi.">
   <title>Content Generator — Animation Archive</title>
-  <link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="BigShoulders.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="archive.css">
   <script defer src="reels/catalog.js"></script>
   <script defer src="archive.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.8"/>
     </symbol>
-    <symbol id="reel" viewBox="0 0 38 32">
-      <path fill="currentColor" fill-rule="evenodd" d="M16 31a15 15 0 1 1 9-3h12v3H16Zm0-25a3.5 3.5 0 1 0 .01 0ZM9 13a3.5 3.5 0 1 0 .01 0Zm14 0a3.5 3.5 0 1 0 .01 0Zm-7 7a3.5 3.5 0 1 0 .01 0Zm0-5.3a1.3 1.3 0 1 0 .01 0Z"/>
-    </symbol>
     <symbol id="play" viewBox="0 0 24 24">
       <path d="M6 3 21 12 6 21Z" fill="currentColor"/>
     </symbol>
   </svg>
   <a class="skip" href="studio.html">Skip to generator</a>
-  <div class="progress" aria-hidden="true"></div>
+  <div class="pointer" aria-hidden="true"></div>
+  <div class="ring" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="#top">Content Generator</a>
+    <nav aria-label="Showcase">
+      <a href="#process">How it works</a>
+      <a href="#archive">Video archive</a>
+    </nav>
+  </header>
+  <a class="scroll label" href="#process" aria-label="Scroll to how it works">
+    Scroll <span class="track"><span class="progress"></span></span>
+    <span id="percent" aria-hidden="true">00</span>
+  </a>
   <main>
     <section id="top" aria-labelledby="wordmark">
-      <header>
-        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#reel"/></svg>Content Generator</a>
-        <nav aria-label="Showcase">
-          <a href="#process">How it works</a>
-          <a href="#archive">Video archive</a>
-        </nav>
-      </header>
       <div class="hero">
         <div class="intro">
-          <h1 id="wordmark">Content <span>Generator</span></h1>
-          <p>Plan animated stories and poems for children in English and Hindi.</p>
+          <p class="label">Reel 000 — Introduction</p>
+          <h1 id="wordmark"><span class="face">Content <span>Generator</span></span></h1>
+          <p class="description">Plan animated stories and poems for children in <em>English and Hindi</em></p>
           <div class="actions">
-            <a class="button primary" href="studio.html">Open Generator <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="button" href="#archive">View Samples <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button primary" href="studio.html">Open Generator</a>
+            <a class="button" href="#archive">View Samples</a>
           </div>
         </div>
         <div class="prints" role="group" aria-label="Choose a sample"></div>
       </div>
-      <a class="scroll label" href="#process"><svg class="down" aria-hidden="true"><use href="#arrow"/></svg> Scroll to explore</a>
     </section>
 
     <section id="process" class="dark" aria-labelledby="process-title">
       <div class="process-inner">
         <div>
-          <p class="label reveal">How it works</p>
+          <p class="label reveal">01 — How it works</p>
           <h2 id="process-title" class="reveal">From idea<br>to <em>storyboard.</em></h2>
           <ol>
             <li class="reveal">Give your story a title and a short brief.</li>
@@ -67,8 +70,12 @@
     <section id="archive" tabindex="-1" aria-labelledby="archive-title">
       <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Video samples" tabindex="0">
         <div class="gallery-heading">
-          <h2 id="archive-title">Video archive</h2>
-          <span class="label" id="position"></span>
+          <h2 id="archive-title" class="label">02 — Video archive</h2>
+          <div class="titles" hidden>
+            <button type="button" class="before"></button>
+            <strong></strong>
+            <button type="button" class="after"></button>
+          </div>
         </div>
         <p id="unavailable">The video reels are private. Explore the
           <a href="studio.html#storyboard">canyon</a> and <a href="designs.html#storyboard">reef</a>
@@ -90,6 +97,7 @@
           </figure>
           <button class="next round" aria-label="Next sample"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <div class="thumbnails" role="group" aria-label="Select a video"></div>
+          <span class="label" id="position"></span>
         </div>
       </div>
       <div class="feature screen" hidden>
@@ -107,10 +115,11 @@
     </section>
 
     <section class="dark" id="start" aria-labelledby="start-title">
+      <p class="label">Stories · Poems · Animation</p>
       <h2 id="start-title">Start your <em>next story.</em></h2>
-      <a class="button" href="studio.html">Open Generator <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="button" href="studio.html">Open Generator</a>
       <footer>
-        <span class="brand"><svg aria-hidden="true"><use href="#reel"/></svg>Content Generator</span>
+        <span class="brand">Content Generator</span>
         <a href="#top" class="label">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </footer>
     </section>

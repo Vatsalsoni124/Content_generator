@@ -3,6 +3,8 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const processPanel = document.querySelector("#process");
 const progress = document.querySelector(".progress");
 const gallery = document.querySelector(".gallery");
+const titles = gallery.querySelector(".titles");
+const percent = document.querySelector("#percent");
 const stage = gallery.querySelector(".screen");
 const feature = document.querySelector(".feature");
 const number = value => String(value).padStart(2, "0");
@@ -22,7 +24,7 @@ function print(sample, index, tag) {
   photo.draggable = false;
   const label = document.createElement("span");
   label.className = "label";
-  label.textContent = number(index + 1);
+  label.textContent = String(index + 1).padStart(3, "0");
   frame.append(photo, label);
   return frame;
 }
@@ -80,21 +82,35 @@ function select(index) {
   setPoster(stage, sample);
   document.querySelector("#position").textContent = number(index + 1) + " / " + number(samples.length);
   document.querySelector("#sample-title").textContent = sample.title;
+  titles.querySelector(".before").textContent = samples.at(index - 1).title;
+  titles.querySelector("strong").textContent = sample.title;
+  titles.querySelector(".after").textContent = samples[(index + 1) % samples.length].title;
   document.querySelector("#format").textContent = sample.format;
   document.querySelectorAll(".thumbnails button").forEach((item, i) => {
     item.setAttribute("aria-pressed", i === index);
   });
   if (!reduced.matches && previous !== -1) {
-    stage.querySelector(".cover").animate([
-      { clipPath: "inset(0 100% 0 0)", opacity: 0.6 },
+    const forward = (index - previous + samples.length) % samples.length <= samples.length / 2;
+    titles.animate([
+      { transform: "translateX(" + (forward ? 12 : -12) + "%)", opacity: 0.2 },
+      { transform: "translateX(0)", opacity: 1 }
+    ], { duration: 470, easing: "cubic-bezier(.22,.7,.22,1)" });
+    // Keep the previous print beneath the moving mask until the new frame fills it.
+    stage.style.backgroundImage = 'url("' + samples[previous].poster + '")';
+    const wipe = stage.querySelector(".cover").animate([
+      { clipPath: forward ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)", opacity: 0.6 },
       { clipPath: "inset(0)", opacity: 1 }
     ], { duration: 330, easing: "cubic-bezier(.22,.7,.22,1)" });
+    wipe.onfinish = () => {
+      if (selected === index) stage.style.removeProperty("background-image");
+    };
   }
 }
 
 function setupArchive() {
   document.querySelector("#unavailable").hidden = true;
   document.querySelector(".selection").hidden = false;
+  titles.hidden = false;
   const middle = Math.floor(samples.length / 2);
   samples.forEach((sample, i) => {
     const link = print(sample, i, "a");
@@ -122,8 +138,12 @@ function setupArchive() {
     setPoster(feature, film);
   }
   select(0);
-  gallery.querySelector(".prev").onclick = () => select(selected - 1);
-  gallery.querySelector(".next").onclick = () => select(selected + 1);
+  gallery.querySelectorAll(".prev, .before").forEach(button => {
+    button.onclick = () => select(selected - 1);
+  });
+  gallery.querySelectorAll(".next, .after").forEach(button => {
+    button.onclick = () => select(selected + 1);
+  });
   document.querySelector("#archive").addEventListener("keydown", event => {
     // Native player controls retain arrow-key seeking and volume adjustment.
     if (event.target.tagName === "VIDEO" || feature.contains(event.target)
@@ -180,7 +200,10 @@ function updateScroll() {
   const height = document.documentElement.scrollHeight - innerHeight;
   const top = processPanel.getBoundingClientRect().top;
   const reveal = Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight * 0.62)));
-  progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, scrollY / height)) + ")";
+  const fraction = height > 0 ? Math.max(0, Math.min(1, scrollY / height)) : 0;
+  progress.style.transform = "scaleX(" + fraction + ")";
+  percent.textContent = number(Math.round(fraction * 100));
+  document.body.classList.toggle("at-end", fraction > .96);
   processPanel.style.setProperty("--inset", reduced.matches ? "0%" : (1 - reveal * reveal) * 41 + "%");
   if (reveal >= 0.88 || reduced.matches) processPanel.classList.add("shown");
 }
