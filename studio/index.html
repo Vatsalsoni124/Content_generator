@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reading Morph Card — Demo</title>
+    <style>body { margin: 0; background: #f1ece4 } * { box-sizing: border-box }</style>
+  </head>
+  <body>
+    <div id="demo"></div>
+    <script type="module">
+      import { createRoot } from "react-dom/client"
+      import { createElement } from "react"
+      import Demo from "./demo.tsx"
+      createRoot(document.getElementById("demo")).render(createElement(Demo))
+    </script>
+  </body>
+</html>

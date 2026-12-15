@@ -7,8 +7,9 @@
   <title>Studio — Content Generator</title>
   <link rel="preload" href="BigShoulders.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="studio-assets/storyboard.css">
   <link rel="stylesheet" href="studio.css">
-  <script src="app.js" defer></script>
+  <script src="studio-assets/storyboard.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="studio.js" defer></script>
 </head>
@@ -28,15 +29,15 @@
     <div id="workspace">
       <section class="draft" aria-labelledby="wordmark">
         <div class="intro">
-          <p class="label"><span>01</span> — New draft</p>
+          <p class="label">New draft</p>
           <h1 id="wordmark"><span class="face">Creator studio</span></h1>
         </div>
-        <p class="guide">Sketch a brief for your next animated short.</p>
+        <p class="guide">Draft a short animated story in English or Hindi.</p>
         <form id="draft-form">
           <label class="label" for="draft-title">Project title</label>
           <input id="draft-title" name="title" required maxlength="80" placeholder="The Signal at Dusk">
           <label class="label" for="draft-idea">Story idea <span id="length" aria-hidden="true">0 / 500</span></label>
-          <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A rover finds a weather station still broadcasting from a distant canyon."></textarea>
+          <textarea id="draft-idea" name="idea" required maxlength="500" rows="3" placeholder="A traveller hears a three-note signal echoing through a canyon at sunset…"></textarea>
           <label class="label" for="draft-language">Language</label>
           <select id="draft-language" name="language">
             <option value="en">English</option>
@@ -56,39 +57,15 @@
         </section>
       </section>
 
-      <section class="project" id="storyboard" aria-labelledby="story-title">
-        <div class="board-head">
-          <p class="label"><span>02</span> — Sample storyboard</p>
-          <div class="languages" role="group" aria-label="Caption language">
-            <button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
-            <button type="button" data-lang="hi" aria-label="Hindi" aria-pressed="false">HI</button>
-          </div>
-        </div>
-        <figure class="print" id="stage" data-scene="0" data-playing="false">
-          <div class="art" role="img" aria-label="A rover approaches a radio observatory in a rust-colored canyon"></div>
-          <figcaption>
-            <div>
-              <h2 id="story-title">The Signal at Dusk</h2>
-              <p class="label"><span id="stage-title">Approach</span> · <span id="stage-time">00:00 – 00:06</span></p>
-            </div>
-            <button id="motion" class="round" type="button" aria-pressed="false" title="Play motion">Play motion</button>
-          </figcaption>
-        </figure>
-        <p id="caption" aria-live="polite"></p>
-        <ol class="scenes prints" aria-label="Scenes"></ol>
-        <span id="stage-count" class="label">01 / 04</span>
-        <script id="storyboard-scenes" type="application/json">
-            [
-              {"title":"Approach","en":"A rover crosses the canyon as the last light fades.","hi":"दिन ढलते ही एक रोवर घाटी पार करता है।"},
-              {"title":"First contact","en":"A pulse leads the rover to an old weather station.","hi":"एक संकेत रोवर को पुराने मौसम केंद्र तक ले जाता है।"},
-              {"title":"The relay","en":"The rover helps the station send its last weather report.","hi":"रोवर मौसम केंद्र को उसकी आखिरी रिपोर्ट भेजने में मदद करता है।"},
-              {"title":"Clear skies","en":"The report reaches base. The crew lights a path home.","hi":"रिपोर्ट बेस तक पहुँचती है। दल वापसी के रास्ते पर रोशनी कर देता है।"}
-            ]
-          </script>
-      </section>
+      <div class="sample">
+        <div class="prints" aria-hidden="true"></div>
+        <section id="storyboard" aria-labelledby="board-title">
+          <noscript>Enable JavaScript to explore the sample storyboard.</noscript>
+        </section>
+      </div>
     </div>
     <section class="dark review" id="checks" aria-labelledby="checks-title">
-      <p class="label"><span>03</span> — Review</p>
+      <p class="label">Review</p>
       <h2 id="checks-title">Safety and <em>quality checks</em></h2>
       <p>Run a simulation on GitHub to see how a sample draft passes review or gets blocked.</p>
       <a class="button" href="https://github.com/Vatsalsoni124/Content_generator/actions/workflows/preview.yml">Open hosted preview ↗</a>
