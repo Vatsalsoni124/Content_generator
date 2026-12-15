@@ -12,11 +12,20 @@ Repository maintainers can open [Run preview](https://github.com/Vatsalsoni124/C
 
 The hosted job accepts fixture names only. Logs and scenario artifacts are public. Keep real videos and credentials outside the repository. See the [deployment runbook](docs/DEPLOYMENT.md) for the release checks and local playback options.
 
-## Website design preview
+## Animation archive
 
-Open [website/index.html](website/index.html) in a browser to compare Studio, Screening Room, Storybook, and Control Room. The static prototype includes an interactive sample storyboard, English and Hindi captions, and a link to the hosted workflow. It runs directly from the local files.
+Open [website/index.html](website/index.html) locally. Both **Open Generator** buttons lead to [Studio](website/studio.html), where you can save a draft in the current tab, download JSON, review the sample storyboard in English or Hindi, and follow the hosted preview link. The CLI remains the offline generator. The [four original designs](website/designs.html) are still available.
 
-Open [website/studio.html](website/studio.html) for the standalone Studio prototype. Try the draft form and download the resulting JSON, or explore the interactive sample storyboard.
+The static site uses HTML, CSS and JavaScript. To build the local gallery, put the original MP4s under `.local/` as listed in `SAMPLES` in [scripts/prepare_showcase.py](scripts/prepare_showcase.py). With Python 3.12 and FFmpeg including ffprobe and libwebp, run the following from the repository root.
+
+```sh
+uv run python scripts/prepare_showcase.py
+uv run python -m http.server 8765 --bind 127.0.0.1 --directory website
+```
+
+Visit [the local archive](http://127.0.0.1:8765/). Change the sample list to swap sources, titles, accessible descriptions, poster times or the featured opening, then rerun the preparation script. It copies each MP4 unchanged and generates WebP stills and a browser catalog with measured durations and dimensions. Use arrow keys, Home, End, the print thumbnails or a horizontal swipe to select a sample. Press Play to load the video.
+
+The current clips are **private, unpublishable previews**. Keep the generated `website/reels/` directory out of public deployments and source control. A clean checkout without those files offers the sample storyboards instead. The locally bundled [Anton typeface](website/Anton-OFL.txt) includes its license.
 
 ## How it works in plain words
 

@@ -5,6 +5,7 @@
 .tools/
 .uv-cache/
 .local/
+website/reels/
 __pycache__/
 *.py[cod]
 .pytest_cache/
